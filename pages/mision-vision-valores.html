@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Educación Sexual - Misión, Visión y Valores</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Construction Html5 Template" name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="images/favicon.png" rel="icon" type="image/png" />
+    <link href="./static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="./static/plugins/fontawesome/css/all.min.css" rel="stylesheet" />
+    <link href="./static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="./static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="./static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="./static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="./static/css/style.css" rel="stylesheet" />
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF; /* Añadido para claridad */
+            --gris-claro: #F8F8F8; /* Un gris muy claro para fondos sutiles */
+            --gris-borde: #EEEEEE; /* Un gris para bordes */
+            --texto-general-oscuro: #333333; /* Un gris oscuro para texto general */
+            --texto-general-claro: #555555; /* Un gris medio para texto secundario */
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px; /* Ajustar el ancho del contenedor para una sensación más espaciosa */
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px; /* Asegura que el contenido del header se alinee con el container principal */
+            margin: 0 auto;
+        }
+        /* Elimina los estilos del logo-area y main-hd para usar la nueva estructura del header */
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante); /* Logo en rojo brillante */
+            text-decoration: none;
+        }
+        .site-navigation { /* Asegura que esta sección no tenga fondo rojo si el header es blanco */
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0; /* Elimina padding extra si existe */
+        }
+        .navbar {
+            background-color: transparent !important; /* Asegura que la navbar no tenga fondo oscuro */
+            padding: 0; /* Elimina padding extra */
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row; /* Asegura que los items estén en fila */
+            margin: 0; /* Elimina márgenes por defecto */
+        }
+        .navbar-nav .nav-item {
+            padding: 0; /* Resetea padding */
+        }
+        .navbar-nav .nav-link { /* Estilo para los links de la navbar */
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important; /* No uppercase como en la otra plantilla */
+            padding: 5px 15px !important; /* Ajusta el padding */
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro); /* Iconos de acción en azul claro */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+        .btn-header-primary {
+            background-color: var(--rojo-brillante); /* Botón principal en rojo brillante */
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-primary:hover {
+            background-color: var(--rojo-oscuro); /* Rojo oscuro al hover */
+        }
+        .btn-header-secondary {
+            background-color: var(--azul-claro); /* Botón secundario en azul claro */
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-secondary:hover {
+            background-color: var(--azul-oscuro); /* Azul oscuro al hover */
+        }
+
+        /* --- MVV Section --- */
+        .mvv-section {
+            background-color: var(--beige); /* Fondo de la sección en beige */
+            padding: 80px 0;
+            text-align: center;
+        }
+        .mvv-section .section-title-large {
+            font-size: 38px; /* Título principal más grande */
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+        }
+        .mvv-subtitle {
+            font-size: 18px;
+            color: var(--rojo-oscuro); /* Subtítulo en rojo oscuro */
+            margin-bottom: 50px;
+        }
+
+        .mvv-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* Asegura que las tarjetas tengan la misma altura */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; /* Alinea contenido arriba */
+            align-items: center; /* Centra el contenido horizontalmente */
+        }
+        .mvv-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        .mvv-icon {
+            font-size: 48px; /* Iconos más grandes */
+            margin-bottom: 20px;
+            display: block; /* Para centrar el icono */
+            color: var(--rojo-brillante); /* Color por defecto, se sobrescribe por tipo */
+        }
+        .mvv-card.mision .mvv-icon {
+            color: var(--rojo-brillante); /* Icono de Misión en rojo brillante */
+        }
+        .mvv-card.vision .mvv-icon {
+            color: var(--azul-claro); /* Icono de Visión en azul claro */
+        }
+        .mvv-card.valores .mvv-icon {
+            color: var(--rojo-oscuro); /* Icono de Valores en rojo oscuro */
+        }
+
+        .mvv-card-title {
+            font-weight: 700;
+            font-size: 24px; /* Títulos de tarjeta más grandes */
+            color: var(--azul-oscuro); /* Título de tarjeta en azul oscuro por defecto */
+            margin-bottom: 15px;
+        }
+        .mvv-card.mision .mvv-card-title {
+            color: var(--rojo-brillante);
+        }
+        .mvv-card.vision .mvv-card-title {
+            color: var(--azul-claro);
+        }
+        .mvv-card.valores .mvv-card-title {
+            color: var(--rojo-oscuro);
+        }
+
+        .mvv-card p {
+            color: var(--texto-general-claro); /* Párrafo en gris más claro */
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* --- Footer --- */
+        .main-footer-landing { /* Nueva clase para el footer principal */
+            background-color: var(--rojo-oscuro); /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 30px 0; /* Padding ajustado */
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0; /* Eliminar margen si solo hay un párrafo */
+            font-size: 0.9rem;
+        }
+        /* Eliminar el back-to-top del footer si ya está gestionado por la clase .back-to-top global */
+        .copyright .back-to-top {
+            display: none;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav {
+                display: none; /* Ocultar navegación principal en pantallas pequeñas */
+            }
+            .header-content {
+                justify-content: center; /* Centrar logo y acciones */
+                flex-wrap: wrap; /* Permitir que se envuelvan */
+            }
+            .header-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+            .mvv-section .section-title-large {
+                font-size: 32px;
+            }
+            .mvv-subtitle {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .mvv-section .section-title-large {
+                font-size: 28px;
+            }
+            .mvv-card {
+                padding: 25px;
+            }
+            .mvv-icon {
+                font-size: 40px;
+            }
+            .mvv-card-title {
+                font-size: 20px;
+            }
+            .mvv-card p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+            <div class="container header-content">
+                <a class="header-logo-text" onclick="irInicio()"style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+                <nav class="site-navigation"> <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation"
+                            class="navbar-toggler" data-target=".navbar-collapse" data-toggle="collapse" type="button">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a class="nav-link" onclick="irInicio()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle active" data-toggle="dropdown" href="#">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a href="/MVV">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" href="/leyes">Leyes</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+                    <a href="#" onclick="ingresar()" class="btn-header-primary">Iniciar Sesión</a>
+                    <a href="#" onclick="irRegistrarC()" class="btn-header-secondary">Registrarse</a>
+                    </div>
+            </div>
+        </header>
+        <section class="mvv-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        <h2 class="section-title-large">Nuestra Misión, Visión y Valores</h2>
+                        <p class="mvv-subtitle">Un espacio seguro para crecer juntos como familia</p>
+                    </div>
+                </div>
+                <div class="row mt-5 justify-content-center">
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="mvv-card mision">
+                            <div class="mvv-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3 class="mvv-card-title">Misión</h3>
+                            <p>Brindar un espacio digital que fomente la comunicación abierta sobre sexualidad en las familias.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="mvv-card vision">
+                            <div class="mvv-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="mvv-card-title">Visión</h3>
+                            <p>Ser una plataforma nacional de referencia en educación sexual familiar basada en el respeto y ciencia.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="mvv-card valores">
+                            <div class="mvv-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h3 class="mvv-card-title">Valores</h3>
+                            <p>Empatía, comunicación, confianza, respeto e inclusión son pilares fundamentales en nuestro proyecto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div><footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <button class="btn btn-primary" title="Back to Top">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+    <script src="./static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="./static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="./static/plugins/slick/slick.min.js"></script>
+    <script src="./static/plugins/slick/slick-animation.min.js"></script>
+    <script src="./static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="./static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="./static/plugins/google-map/map.js"></script>
+    <script src="./static/js/script.js"></script>
+    <script>
+        // Tus funciones JavaScript originales, intactas.
+        var requestURL = "/traer_vacantes"; // Esta URL no parece usada en esta página de MVV, pero la dejo intacta.
+        var request = new XMLHttpRequest();
+        request.open("GET", requestURL);
+        request.responseType = "json";
+        request.send();
+
+        request.onload = function () {
+            var vacantes = request.response;
+            var campos = document.getElementById('espaciovacantes'); // Este ID no existe en el HTML proporcionado para MVV, lo dejo intacto.
+
+            if (campos) { // Agrego una verificación para evitar errores si 'campos' es null
+                vacantes.forEach(element => {
+                    // Este bloque de código está diseñado para la sección de vacantes (proyectos)
+                    // y no es relevante para la página de MVV. Lo dejo como lo proporcionaste,
+                    // pero no tendrá efecto visible en esta página a menos que añadas el elemento 'espaciovacantes'.
+                    var newDiv = document.createElement("div");
+                    newDiv.id = 'sol-' + element.id;
+                    newDiv.className = 'col-lg-4 col-md-6 shuffle-item';
+                    newDiv.innerHTML = '<div class="card-header p-0 bg-transparent" id="headingTwo">' +
+                        '<h2 class="mb-0">' +
+                        '<button class="btn btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#' + element.area + '" aria-expanded="false" aria-controls="' + element.area + '">' + element.nombre_puesto + '</button>' +
+                        '</h2>' +
+                        '</div>' +
+                        '<div id="' + element.area + '" class="collapse" aria-labelledby="headingTwo" data-parent="#our-values-accordion">' +
+                        '<div class="card-body">' +
+                        '' + element.descripcion +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Requisitos: </p><p>' + element.requisitos + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Recomendaciones: </p><p>' + element.recomendaciones + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Localidad: </p><p>' + element.localidad + '</p>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Función laboral: </p><p>' + element.funcion_laboral + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Jornada: </p><p>' + element.tipo_empleo + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Antigüedad: </p><p>' + element.nivel + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Area: </p><p>' + element.area + '</p>' +
+                        '</div>' +
+                        '</div>';
+                    campos.appendChild(newDiv);
+                });
+            }
+        };
+
+        function ingresar() {
+            window.location.href = "/login";
+        }
+
+        function irInicio() {
+            window.location.href = "/";
+        }
+
+        function irRegistrarE() {
+            window.location.href = "/registroE";
+        }
+
+        function irRegistrarC() {
+            window.location.href = "/registroC"
+        }
+
+        function irRegistrarC1() {
+            window.location.href = "/registroC1"
+        }
+
+        function alerta() {
+             alert("Debes registrarte para ver los puestos de trabajo"); // Asumiendo que esta es la función de alerta
+        }
+
+        function traer() {
+            // Esta función estaba vacía en tu código original, se mantiene tal cual.
+        }
+
+        traer();
+    </script>
+</body>
+</html>

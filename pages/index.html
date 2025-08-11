@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Construyamos Puentes - Educación Sexual</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Plataforma de Educación Sexual para Familias" name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <link href="/static/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="../static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF; /* Añadido para claridad */
+            --gris-claro: #F8F8F8; /* Un gris muy claro para fondos sutiles */
+            --gris-borde: #EEEEEE; /* Un gris para bordes */
+            --texto-general-oscuro: #333333; /* Un gris oscuro para texto general */
+            --texto-general-claro: #555555; /* Un gris medio para texto secundario */
+        }
+
+        /* Base styles for the new aesthetic */
+        body.estetica-nueva {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px; /* Ajustar el ancho del contenedor para una sensación más espaciosa */
+        }
+
+        /* --- Header (Top Bar) --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .header-logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante); /* Logo en rojo brillante */
+            text-decoration: none;
+        }
+        .header-nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 25px;
+        }
+        .header-nav a {
+            color: var(--azul-oscuro); /* Enlaces de navegación en azul oscuro */
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.2s ease;
+        }
+        .header-nav a:hover, .header-nav a.active {
+            color: var(--rojo-brillante); /* Hover/activo en rojo brillante */
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro); /* Iconos de acción en azul claro */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+        .btn-header-primary {
+            background-color: var(--rojo-brillante); /* Botón principal en rojo brillante */
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-primary:hover {
+            background-color: var(--rojo-oscuro); /* Rojo oscuro al hover */
+        }
+        .btn-header-secondary {
+            background-color: var(--azul-claro); /* Botón secundario en azul claro */
+            color: var(--blanco);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+        .btn-header-secondary:hover {
+            background-color: var(--azul-oscuro); /* Azul oscuro al hover */
+        }
+
+
+        /* --- Hero Section (Adapted from your original "static-banner") --- */
+        .hero-section {
+            background-color: var(--beige); /* Fondo de hero en beige */
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden; /* Para contener la imagen posicionada absolutamente */
+        }
+        .hero-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        .hero-title {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--rojo-brillante); /* Título en rojo brillante */
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-description {
+            font-size: 18px;
+            color: var(--azul-oscuro); /* Descripción en azul oscuro */
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+        .btn-hero-start {
+            background-color: var(--rojo-brillante); /* Botón de inicio en rojo brillante */
+            color: var(--blanco);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-hero-start:hover {
+            background-color: var(--rojo-oscuro);
+        }
+        .hero-image-container {
+            flex: 1;
+            text-align: right;
+            position: relative;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px; /* Ligero redondeo para la imagen */
+        }
+        /* Pequeños elementos flotantes en hero - simplificados con pseudo-elementos */
+        .hero-image-container::before {
+            content: "📚 Guías"; /* Adaptado al contenido de tu proyecto */
+            position: absolute;
+            background-color: var(--blanco);
+            color: var(--rojo-brillante);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            top: 10%;
+            left: 0%;
+            transform: rotate(-5deg);
+        }
+        .hero-image-container::after {
+            content: "💬 Diálogo"; /* Adaptado al contenido de tu proyecto */
+            position: absolute;
+            background-color: var(--blanco);
+            color: var(--azul-claro); /* Usando azul claro para acento secundario */
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            bottom: 10%;
+            right: 10%;
+            transform: rotate(5deg);
+        }
+
+
+        /* --- Section: ¿Por qué este proyecto? y ¿En qué ayudamos? (Replaces Etech's Benefits) --- */
+        .section-why-what { /* Nueva clase para esta sección específica */
+            background-color: var(--blanco);
+            padding: 60px 0;
+        }
+        .section-title-large {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--azul-oscuro); /* Título de sección en azul oscuro */
+            margin-bottom: 40px;
+            text-align: center; /* Por defecto centrado como en Etech */
+        }
+        .section-why-what .col-lg-6 .section-title-large { /* Títulos dentro de columnas, alineados a la izquierda */
+            text-align: left;
+        }
+
+        .benefit-item { /* Adaptación de Etech's benefit item para tu contenido */
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: var(--gris-claro); /* Fondo de ítem de beneficio en gris claro */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .benefit-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        .benefit-icon {
+            font-size: 2.2rem;
+            color: var(--rojo-brillante); /* Iconos de beneficio en rojo brillante */
+            flex-shrink: 0; /* Evita que el icono se encoja */
+        }
+        .benefit-content h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .benefit-content p {
+            font-size: 0.95rem;
+            color: var(--texto-general-claro); /* Texto de beneficio más claro */
+            margin-bottom: 0;
+        }
+        /* Estilo específico para el alert */
+        .alert-info-custom { /* Nueva clase para el alert de tu código */
+            background-color: var(--azul-claro) !important;
+            border-left: 6px solid var(--rojo-oscuro) !important;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .alert-info-custom strong {
+            color: var(--rojo-oscuro) !important;
+        }
+        .alert-info-custom span {
+            color: var(--blanco) !important; /* Texto del alert en blanco para mejor contraste */
+            font-size: 15px;
+        }
+
+
+        /* --- Section: EXPLORÁ, CONVERSÁ, APRENDÉ (Replaces Etech's Popular Courses) --- */
+        .section-explora { /* Nueva clase para esta sección específica */
+            background-color: var(--rojo-oscuro); /* Fondo de sección en rojo oscuro */
+            padding: 80px 0;
+            text-align: center;
+        }
+        .section-explora .section-title-large {
+            color: var(--blanco);
+        }
+        .section-explora p {
+            font-size: 18px;
+            color: var(--beige); /* Párrafo en beige para contraste */
+            margin-bottom: 40px;
+        }
+
+        /* Tu estilo original para .card.educativa */
+        .card.educativa {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 30px 20px;
+            background-color: var(--blanco);
+            text-align: center;
+            border-radius: 12px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Sombra añadida */
+        }
+        .card.educativa:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card.educativa i {
+            font-size: 36px;
+            color: var(--rojo-brillante); /* Adaptado a rojo brillante */
+            margin-bottom: 15px;
+        }
+        .card.educativa h5 {
+            font-weight: 700;
+            color: var(--azul-oscuro); /* Adaptado a azul oscuro */
+            margin-bottom: 10px;
+        }
+        .card.educativa p {
+            color: var(--texto-general-claro); /* Adaptado a azul claro */
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+
+        /* --- Certified Teacher Section (Custom content, but using a similar layout) --- */
+        .teacher-section {
+            background-color: var(--blanco);
+            padding: 80px 0;
+            display: flex;
+            align-items: center;
+        }
+        .teacher-content {
+            flex: 1;
+            padding-right: 40px;
+        }
+        .teacher-content h3 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--rojo-brillante); /* Título en rojo brillante */
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .teacher-content p {
+            font-size: 18px;
+            color: var(--azul-oscuro);
+            margin-bottom: 30px;
+        }
+        .btn-become-instructor {
+            background-color: var(--azul-claro); /* Botón de instructor en azul claro */
+            color: var(--blanco);
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-become-instructor:hover {
+            background-color: var(--azul-oscuro);
+        }
+        .teacher-image-container {
+            flex: 1;
+            text-align: left; /* Alineación de la imagen según la imagen proporcionada */
+        }
+        .teacher-image {
+            max-width: 80%; /* Ajustado para el equilibrio visual */
+            height: auto;
+            border-radius: 50%; /* Imagen circular como en la referencia */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+
+        /* --- Student Testimonials Section (Custom content, but using a similar layout) --- */
+        .testimonials-section {
+            background-color: var(--beige); /* Fondo de testimonios en beige */
+            padding: 80px 0;
+            text-align: center;
+        }
+        .testimonial-card-wrapper {
+            display: flex;
+            overflow-x: auto; /* Habilitar desplazamiento horizontal para testimonios */
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            gap: 20px;
+            padding-bottom: 20px;
+            justify-content: flex-start;
+        }
+        .testimonial-card {
+            flex: 0 0 350px; /* Ancho fijo para las tarjetas de testimonios */
+            scroll-snap-align: start;
+            background-color: var(--blanco);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrar contenido dentro de la tarjeta */
+        }
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--rojo-brillante); /* Borde alrededor del avatar */
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+            text-align: center;
+            font-style: italic;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--rojo-brillante); /* Autor en rojo brillante */
+            font-size: 1.1rem;
+        }
+        .testimonial-role {
+            font-size: 0.85rem;
+            color: var(--azul-claro);
+        }
+
+        /* --- Footer --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro); /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .main-footer-landing p {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .main-footer-landing .social-links a {
+            color: var(--blanco);
+            font-size: 1.2rem;
+            margin: 0 10px;
+            transition: color 0.2s ease;
+        }
+        .main-footer-landing .social-links a:hover {
+            color: var(--azul-claro); /* Hover en azul claro */
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav {
+                display: none; /* Ocultar navegación principal en pantallas pequeñas */
+            }
+            .header-content {
+                justify-content: center; /* Centrar logo y acciones */
+                flex-wrap: wrap; /* Permitir que se envuelvan */
+            }
+            .header-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-section {
+                flex-direction: column-reverse; /* Imagen arriba del texto en pantallas pequeñas */
+                padding: 50px 0;
+            }
+            .hero-content {
+                padding-right: 0;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 40px;
+            }
+            .hero-description {
+                font-size: 16px;
+            }
+            .hero-image-container {
+                margin-bottom: 30px;
+                text-align: center;
+            }
+            .hero-image-container::before,
+            .hero-image-container::after {
+                display: none; /* Ocultar elementos flotantes en pantallas pequeñas */
+            }
+            .partners-list { /* Si se usa esta sección */
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+            .search-input-group { /* Si se usa esta sección */
+                flex-direction: column;
+                border-radius: 10px;
+            }
+            .search-input-group input,
+            .search-input-group button { /* Si se usa esta sección */
+                border-radius: 5px;
+            }
+            .benefits-grid, .course-cards-container, .testimonial-card-wrapper {
+                justify-content: center;
+                flex-wrap: wrap; /* Permitir que las tarjetas se envuelvan */
+                scroll-snap-type: none; /* Deshabilitar scroll snapping si se envuelven */
+                overflow-x: hidden; /* Evitar scroll horizontal si se envuelven */
+            }
+            .course-card, .testimonial-card {
+                flex: 0 0 90%; /* Hacer que las tarjetas ocupen más ancho en pantallas pequeñas */
+                max-width: 350px; /* Ancho máximo para las tarjetas incluso cuando se envuelven */
+            }
+            .teacher-section {
+                flex-direction: column;
+            }
+            .teacher-content {
+                padding-right: 0;
+                text-align: center;
+            }
+            .teacher-image-container {
+                margin-top: 30px;
+                text-align: center;
+            }
+            .teacher-image {
+                max-width: 60%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .section-title-large {
+                font-size: 28px;
+            }
+            .btn-hero-start, .btn-become-instructor {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+            .partners-list {
+                gap: 20px;
+            }
+            /* Ajuste para los botones de registro en el hero en móvil */
+            .hero-content .mt-4 .btn {
+                width: 100%; /* Ocupar todo el ancho disponible */
+                margin-bottom: 10px !important; /* Espacio entre botones */
+            }
+        }
+    </style>
+</head>
+
+<body class="estetica-nueva">
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <div class="container_bot">
+            <mybot></mybot>
+        </div>
+    </div>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+            <div class="container header-content">
+                <a href="#" class="header-logo" style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+                <nav class="header-nav">
+                    <ul>
+                        <li><a href="#" onclick="irInicio()" class="active">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#" style="color: var(--azul-oscuro); font-weight: bold;">Objetivo</a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="/MVV">Mision, Vision y Valores</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="/leyes" style="color: var(--azul-oscuro); font-weight: bold;">Leyes</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+                    <a href="#" onclick="ingresar()" class="btn-header-primary">Iniciar Sesión</a>
+                    <a href="#" onclick="irRegistrarC()" class="btn-header-secondary">Registrarse</a>
+                    </div>
+            </div>
+        </header>
+        <section class="hero-section">
+            <div class="container d-flex flex-column flex-lg-row align-items-center">
+                <div class="hero-content text-center text-lg-left">
+                    <h1 class="hero-title" style="font-family:'belganAesthetic';">Construyamos puentes</h1>
+                    <p class="hero-description">Un espacio para hablar, escuchar, aprender y crecer en familia.</p>
+                    <a href="#" class="btn-hero-start" onclick="ingresar()">Iniciar Sesión</a>
+                    <div class="mt-4" style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                        <a class="btn btn-outline-primary" onclick="irRegistrarC()"
+                            style="color:var(--rojo-brillante); border-color:var(--rojo-brillante);">Registrarse como estudiante</a>
+                        <a class="btn btn-outline-primary" onclick="irRegistrarP()"
+                            style="color:var(--rojo-brillante); border-color:var(--rojo-brillante);">Registrarse como padre</a>
+                        <a class="btn btn-outline-primary" onclick="irRegistrarE()"
+                            style="color:var(--rojo-brillante); border-color:var(--rojo-brillante);">Registrarse como admin</a>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <img src="https://via.placeholder.com/600x400/FDF0D5/780000?text=Familia+en+Diálogo" alt="Familia en Diálogo" class="hero-image">
+                    </div>
+            </div>
+        </section>
+        <section class="section-why-what">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h2 class="section-title-large">¿Por qué este proyecto?</h2>
+                        <p style="font-size: 16px; color: var(--azul-oscuro);">Este proyecto nace del deseo de crear un puente real
+                            entre padres, madres y estudiantes para hablar de sexualidad de forma clara, afectiva y sin
+                            prejuicios. Sabemos que muchas familias desean hacerlo, pero no saben cómo. Por eso
+                            diseñamos este espacio: accesible, humano y acompañado por profesionales.</p>
+                        <div class="row mt-4">
+                            <div class="col-6 mb-3">
+                                <div class="benefit-item" style="background-color: var(--blanco); box-shadow: none;">
+                                    <i class="fas fa-comments benefit-icon"></i>
+                                    <div class="benefit-content">
+                                        <h4>Diálogo real</h4>
+                                        <p>Promovemos conversaciones abiertas y sinceras en el hogar.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="benefit-item" style="background-color: var(--blanco); box-shadow: none;">
+                                    <i class="fas fa-hands-helping benefit-icon"></i>
+                                    <div class="benefit-content">
+                                        <h4>Apoyo conjunto</h4>
+                                        <p>Escuela y familia trabajando juntas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="benefit-item" style="background-color: var(--blanco); box-shadow: none;">
+                                    <i class="fas fa-book-reader benefit-icon"></i>
+                                    <div class="benefit-content">
+                                        <h4>Recursos confiables</h4>
+                                        <p>Información basada en evidencia, adaptada a la realidad local.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="benefit-item" style="background-color: var(--blanco); box-shadow: none;">
+                                    <i class="fas fa-child benefit-icon"></i>
+                                    <div class="benefit-content">
+                                        <h4>Pensado en ellos</h4>
+                                        <p>Todo está orientado al bienestar de los adolescentes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h2 class="section-title-large">¿En qué ayudamos?</h2>
+                        <p style="font-size: 16px; color: var(--azul-oscuro);">Creamos este espacio para acompañar a las familias en el proceso
+                            educativo afectivo sexual. Aquí vas a encontrar ideas para hablar sin miedo, materiales para
+                            aprender en casa y guía profesional sin tabúes.</p>
+                        <div class="alert-info-custom">
+                            <strong>✔ Información basada en evidencia</strong><br />
+                            <span>Accedé a contenido actualizado y adaptado a tu realidad.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section-explora">
+            <div class="container">
+                <h2 class="section-title-large">EXPLORÁ, CONVERSÁ, APRENDÉ</h2>
+                <p>Un espacio seguro para fortalecer la comunicación y el aprendizaje afectivo</p>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-heart"></i>
+                            <h5>COMUNICACIÓN CON TUS HIJOS</h5>
+                            <p>Descubrí cómo hablar sin miedo, con cariño y claridad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-ear-listen"></i>
+                            <h5>ESCUCHA ACTIVA</h5>
+                            <p>Aprendé a escuchar sin juzgar y generar confianza verdadera.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>CONSENTIMIENTO Y LÍMITES</h5>
+                            <p>Enseñá con respeto y claridad el valor del autocuidado.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-rainbow"></i>
+                            <h5>DIVERSIDAD E IDENTIDAD</h5>
+                            <p>Información confiable para hablar sobre orientación e identidad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-file-download"></i>
+                            <h5>RECURSOS DESCARGABLES</h5>
+                            <p>Accedé a guías y ejercicios para aplicar en casa.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h5>APOYO EMOCIONAL</h5>
+                            <p>Conocé cuándo y cómo pedir ayuda a profesionales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="teacher-section">
+            <div class="container d-flex flex-column flex-lg-row align-items-center">
+                <div class="teacher-content text-center text-lg-left">
+                    <h3>¿Necesitas más ayuda o quieres contribuir?</h3>
+                    <p>Si eres un profesional en educación sexual o psicología, o simplemente tienes preguntas que nuestros recursos no han cubierto, no dudes en contactarnos. Estamos aquí para apoyarte.</p>
+                    <a href="https://www.psicologosencostarica.com/psicologo-especialista-costa-rica-grupo-poiesis/?utm_source=google&utm_medium=cpc&device=c&utm_term=psicologos%20costa%20rica&utm_campaign=CjwKCAjwhuHEBhBHEiwAZrvdchn4NeiSb2V2QD8e-3jXmUvICW_YOsCu5gmMDsJOEhkyDsWdZHmcdRoC8-YQAvD_BwE&gad_source=1&gad_campaignid=106037610&gbraid=0AAAAADw0ZY4T2Ad3zhyBLHjX9zgqHGXaf&gclid=CjwKCAjwhuHEBhBHEiwAZrvdchn4NeiSb2V2QD8e-3jXmUvICW_YOsCu5gmMDsJOEhkyDsWdZHmcdRoC8-YQAvD_BwE" class="btn-become-instructor" >Contacta a un Experto</a>                </div>
+                <div class="teacher-image-container">
+                    <img src="/static/images/1.png" alt="Experto en Educación Sexual" class="teacher-image">
+                </div>
+            </div>
+        </section>
+        <section class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title-large">comentarios del publico</h2>
+                <div class="testimonial-card-wrapper">
+                    <div class="testimonial-card">
+                        <img src="/static/images/E.png" class="testimonial-avatar">
+                        <p class="testimonial-text">"Realmente es un tema que ellos llegan a sentir muy delicado ya por qué son de mente muy cerrada con temas tabú como este."</p>
+                        <span class="testimonial-author">Estudiante</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="/static/images/P.png"  class="testimonial-avatar">
+                        <p class="testimonial-text">"Piensan que los van a a juzgar y además algunos padres tienen un pensamiento muy diferente a lo que se vive ahora"</p>
+                        <br>
+                        <span class="testimonial-author">Padre/Madre</span>
+                    </div>
+                    <div class="testimonial-card">
+                        <img src="/static/images/S.png" alt="Avatar Padre/Madre" class="testimonial-avatar">
+                        <p class="testimonial-text">"Dejar allá las ideas tergiversadas de la cultura o religión sobre el morbo sexual, hablar directamente de todo lo que significa una vida sexual y explicar los diferentes riesgos que podría conllevar iniciarla"</p>
+                        <span class="testimonial-author">psicolog@</span>
+                    </div>
+                    </div>
+            </div>
+        </section>
+        </div>
+        <footer class="main-footer-landing">
+        <div class="container">
+            <p>&copy; 2024 Construyamos Puentes. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer=""
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
+    <script>
+        // Tus funciones JavaScript originales, intactas.
+        function alerta() {
+            alert("Debes registrarte para ver los puestos de trabajo")
+        }
+
+        function ingresar() {
+            window.location.href = "/login";
+        }
+
+        function irInicio() {
+            window.location.href = "/";
+        }
+
+        function irRegistrarP() {
+            window.location.href = "/registroP";
+        }
+
+        function irRegistrarC() {
+            window.location.href = "/registroC"
+        }
+
+        function irRegistrarE() {
+            window.location.href = "/registroE"
+        }
+
+        function traer() {
+            // Esta función estaba vacía en tu código original, se mantiene tal cual.
+        }
+
+        traer();
+
+        // Puedes inicializar Slick Carousel aquí si lo necesitas para las secciones de cursos y testimonios.
+        // Asegúrate de que el DOM esté listo antes de llamar a .slick()
+        /*
+        $(document).ready(function(){
+            // Para las tarjetas de "EXPLORÁ, CONVERSÁ, APRENDÉ" si quisieras un carrusel
+            // $('.section-explora .row').slick({
+            //     infinite: true,
+            //     slidesToShow: 3,
+            //     slidesToScroll: 1,
+            //     autoplay: true,
+            //     autoplaySpeed: 3000,
+            //     arrows: true,
+            //     dots: true,
+            //     responsive: [
+            //         { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            //         { breakpoint: 600, settings: { slidesToShow: 1 } }
+            //     ]
+            // });
+
+            // Para los testimonios
+            // $('.testimonial-card-wrapper').slick({
+            //     infinite: true,
+            //     slidesToShow: 3,
+            //     slidesToScroll: 1,
+            //     autoplay: true,
+            //     autoplaySpeed: 4000,
+            //     arrows: false,
+            //     dots: true,
+            //     responsive: [
+            //         { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            //         { breakpoint: 600, settings: { slidesToShow: 1 } }
+            //     ]
+            // });
+        });
+        */
+    </script>
+</body>
+</html>

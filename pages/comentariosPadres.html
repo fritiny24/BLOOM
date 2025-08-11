@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-t" />
+    <title>Comentarios de Estudiantes - Vista para Padres</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Vista de comentarios anónimos de estudiantes sobre los recursos." name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        :root {
+            --rojo-oscuro: #780000; --rojo-brillante: #C1121F; --beige: #FDF0D5;
+            --azul-oscuro: #003049; --azul-claro: #669BBC; --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8; --gris-borde: #EEEEEE; --texto-general-oscuro: #333333;
+        }
+        body { font-family: 'Lexend Deca', sans-serif; background-color: var(--blanco); }
+        
+        /* Estilos del Header/Navbar (Copiados del index de padres) */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link { color: var(--rojo-brillante) !important; }
+        .header-actions .icon-btn {
+            background: none; border: none; font-size: 1.2rem;
+            color: var(--azul-claro); cursor: pointer;
+        }
+
+        /* Estilos específicos de esta página */
+        .page-header { background-color: var(--azul-oscuro); color: var(--blanco); padding: 60px 0; text-align: center; }
+        .page-header h1 { font-size: 3rem; font-weight: 800; }
+        .main-container { padding: 60px 0; }
+        .comment-group { margin-bottom: 40px; }
+        .comment-group h3 { color: var(--rojo-oscuro); border-bottom: 2px solid var(--beige); padding-bottom: 10px; margin-bottom: 20px; font-weight: 700; }
+        .comment-card { background-color: var(--gris-claro); border-left: 4px solid var(--azul-claro); padding: 15px 20px; margin-bottom: 15px; border-radius: 5px; }
+        .comment-card p { margin-bottom: 5px; color: var(--texto-general-oscuro); }
+        .comment-card .comment-date { font-size: 0.85rem; color: #6c757d; text-align: right; }
+        .main-footer-landing { background-color: var(--rojo-oscuro); color: var(--blanco); padding: 30px 0; text-align: center; }
+    </style>
+</head>
+<body>
+    <header class="header-one" id="header">
+        <div class="container header-content">
+                <a href="#" class="header-logo" style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+            <nav class="site-navigation">
+                <div class="navbar navbar-expand-lg navbar-dark p-0">
+                    <button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation"
+                        class="navbar-toggler" data-target=".navbar-collapse" data-toggle="collapse" type="button">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div id="navbar-collapse" class="collapse navbar-collapse">
+                        <ul class="nav navbar-nav mr-auto">
+                            <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                            <li class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                            <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irAComentariosPadres()">Ver Comentarios</a></li>
+                            <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="iropinionP()">opiniones</a></li>
+                            <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                            <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                <ul class="dropdown-menu" role="menu">
+                                    <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>Comentarios Anónimos de Estudiantes</h1>
+            <p>Aquí puedes ver las opiniones que los estudiantes han dejado sobre los recursos educativos.</p>
+        </div>
+    </div>
+
+    <section id="main-container" class="main-container">
+        <div class="container">
+            <div id="comments-list-container" class="row">
+                <p>Cargando comentarios...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script src="../static/plugins/bootstrap/bootstrap.min.js" defer></script>
+    <script>
+        const token = localStorage.getItem('accesstoken');
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const requestURL = `/comentarios_para_padres?accesstoken=${token}`;
+            const request = new XMLHttpRequest();
+            request.open("GET", requestURL);
+            request.responseType = "json";
+            request.send();
+
+            request.onload = function() {
+                const container = document.getElementById('comments-list-container');
+                if (request.status !== 200) {
+                    container.innerHTML = '<p>Error al cargar los comentarios. Por favor, intenta más tarde.</p>';
+                    return;
+                }
+                const comments = request.response;
+                if (!comments || comments.length === 0) {
+                    container.innerHTML = '<p>Aún no hay comentarios de estudiantes.</p>';
+                    return;
+                }
+                const groupedComments = comments.reduce((acc, comment) => {
+                    (acc[comment.nombre_recurso] = acc[comment.nombre_recurso] || []).push(comment);
+                    return acc;
+                }, {});
+                container.innerHTML = '';
+                for (const resourceName in groupedComments) {
+                    const groupDiv = document.createElement('div');
+                    groupDiv.className = 'col-lg-12 comment-group';
+                    let commentsHTML = `<h3>${resourceName}</h3>`;
+                    groupedComments[resourceName].forEach(comment => {
+                        const fecha = new Date(comment.fecha_comentario).toLocaleDateString('es-CR');
+                        commentsHTML += `
+                            <div class="comment-card">
+                                <p>"${comment.contenido_comentario}"</p>
+                                <p class="comment-date">Comentado el: ${fecha}</p>
+                            </div>`;
+                    });
+                    groupDiv.innerHTML = commentsHTML;
+                    container.appendChild(groupDiv);
+                }
+            };
+        });
+
+        // --- FUNCIONES DE NAVEGACIÓN COPIADAS ---
+        function irInicioPadres() { window.location.href = `/indexPadres?accesstoken=${token}`; }
+        function irRecursosPadres() { window.location.href = `/recursosPadres?accesstoken=${token}`; }
+        function irHerramientas() { window.location.href = `/herramientasPadres?accesstoken=${token}`; }
+        function irLeyesPadres() { window.location.href = `/leyesPadres?accesstoken=${token}`; }
+        function irMVVPadres() { window.location.href = `/MVVPadres?accesstoken=${token}`; }
+        function iropinionP() { window.location.href = `/opinionP?accesstoken=${token}`; }
+        function irAComentariosPadres() { window.location.href = `/comentariosPadres?accesstoken=${token}`; }
+        function alerta() {
+            Swal.fire({
+                title: 'Búsqueda no disponible', text: 'La función de búsqueda estará disponible próximamente.',
+                icon: 'info', confirmButtonColor: '#e2648a', confirmButtonText: 'Entendido'
+            });
+        }
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?', text: "¿Deseas cerrar la sesión?", icon: 'question',
+                showCancelButton: true, confirmButtonColor: '#e2648a', cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión', cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

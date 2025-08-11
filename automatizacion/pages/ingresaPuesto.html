@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registro de Puesto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="./static/plugins/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+  <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+  <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+  <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+  <link rel="stylesheet" href="./static/css/style.css">
+
+
+  <style>
+    /* Define la paleta de colores de tu código original */
+    :root {
+        --rojo-oscuro: #780000;
+        --rojo-brillante: #C1121F;
+        --beige: #FDF0D5;
+        --azul-oscuro: #003049;
+        --azul-claro: #669BBC;
+        --blanco: #FFFFFF;
+        --gris-claro: #F8F8F8;
+        --gris-borde: #EEEEEE;
+        --texto-general-oscuro: #333333;
+        --texto-general-claro: #555555;
+        --gris-fondo-pagina: #F5F7FA; /* Un gris para fondos de página si se necesita */
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--beige); /* Fondo de la página en beige */
+        font-family: 'Lexend Deca', sans-serif;
+        line-height: 1.6;
+        color: var(--texto-general-oscuro);
+        overflow-x: hidden;
+    }
+
+    /* --- Header (Top Bar) - Consistente con otras páginas --- */
+    .header-one {
+        background-color: var(--blanco) !important;
+        border-bottom: 1px solid var(--gris-borde);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        padding: 15px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .header-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    /* Oculta los elementos antiguos del header */
+    .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+        display: none;
+    }
+
+    .header-logo-img { height: 40px; width: auto; }
+    .header-logo-text {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--rojo-brillante);
+        text-decoration: none;
+    }
+
+    .site-navigation { background-color: transparent !important; }
+    .site-navigation .container { padding: 0; }
+    .navbar { background-color: transparent !important; padding: 0; }
+    .navbar-expand-lg .navbar-nav { flex-direction: row; margin: 0; }
+    .navbar-nav .nav-item { padding: 0; }
+    .navbar-nav .nav-link {
+        color: var(--azul-oscuro) !important;
+        font-weight: 500 !important;
+        text-transform: capitalize !important;
+        padding: 5px 15px !important;
+    }
+    .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+        color: var(--rojo-brillante) !important;
+    }
+
+    .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+    .header-actions .icon-btn {
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--azul-claro);
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+    .header-actions .icon-btn:hover {
+        color: var(--rojo-brillante);
+    }
+    /* No se incluyen botones de login/registro en este header */
+
+    /* --- Page Title Section (para el título principal del formulario) --- */
+    .page-title-section {
+        background-color: var(--beige);
+        padding: 40px 0 0; /* Padding superior para el título */
+        text-align: center;
+    }
+    .page-title-section .section-title {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--rojo-brillante);
+        margin-bottom: 10px;
+    }
+    .page-title-section .into-sub-title {
+        font-size: 1.5rem;
+        color: var(--azul-oscuro);
+        margin-bottom: 0;
+    }
+
+    /* --- Form Section Container --- */
+    .form-container-wrapper {
+        padding: 40px 0 80px; /* Padding para envolver el formulario, asegura espacio abajo */
+        flex-grow: 1; /* Para que ocupe el espacio disponible si está en un layout flex */
+    }
+
+    .form-section {
+        background-color: var(--blanco);
+        max-width: 800px; /* Ancho un poco más reducido para una mejor lectura */
+        margin: 0 auto; /* Centrar el formulario */
+        padding: 2.5rem 3rem; /* Más padding interno para "aire" */
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1); /* Sombra más pronunciada pero suave */
+        display: flex; /* Usar flexbox para organizar los grupos de campos */
+        flex-direction: column;
+        gap: 25px; /* Espacio entre los grupos de campos si no están en row */
+    }
+
+    .form-section h2 { /* Título "Registro de Puesto" */
+        text-align: center;
+        color: var(--rojo-brillante);
+        margin-bottom: 30px;
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+
+    .form-group-row { /* Contenedor para campos en fila */
+        display: flex;
+        flex-wrap: wrap; /* Permite que los campos se envuelvan */
+        gap: 20px; /* Espacio entre campos en la fila */
+        align-items: flex-start; /* Alinea los elementos al inicio */
+    }
+
+    .form-group-row .form-group {
+        flex: 1; /* Permite que los campos crezcan y se distribuyan */
+        min-width: 250px; /* Ancho mínimo para cada campo en una fila */
+        margin-bottom: 0; /* Resetea el margen de form-group si está en un row */
+    }
+    /* Asegura que los últimos campos que ocupan 100% de ancho se vean bien */
+    .form-group-row .form-group.full-width {
+        flex: 1 0 100%; /* Ocupa todo el ancho */
+    }
+
+
+    .form-group label {
+        font-weight: 600;
+        color: var(--azul-oscuro);
+        display: block;
+        margin-bottom: 8px; /* Mayor espacio entre la etiqueta y el campo */
+        font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px 18px;
+        border: 1px solid var(--gris-borde); /* Borde más sutil */
+        border-radius: 8px; /* Bordes ligeramente más suaves */
+        font-family: 'Lexend Deca', sans-serif;
+        font-size: 1rem;
+        background-color: var(--gris-claro); /* Fondo sutil para los campos */
+        color: var(--texto-general-oscuro);
+        transition: all 0.2s ease-in-out;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--rojo-brillante); /* Borde rojo brillante al enfocar */
+        box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.2); /* Sombra suave para indicar enfoque */
+        background-color: var(--blanco); /* Fondo blanco al enfocar */
+        outline: none; /* Eliminar el contorno por defecto del navegador */
+    }
+    
+    /* Estilo para el select con flecha personalizada */
+    select {
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23669BBC%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13.2-5.6H18.6c-5%200-9.3%201.8-12.9%205.6-3.6%203.8-5.4%208.2-5.4%2013.2%200%205%201.8%209.3%205.4%2013.2L137%20287c3.6%203.8%207.9%205.6%2012.9%205.6s9.3-1.8%2012.9-5.6L287%2095.8c3.6-3.8%205.4-8.2%205.4-13.2%200-5-1.8-9.3-5.4-13.2z%22%2F%3E%3C%2Fsvg%3E');
+        background-repeat: no-repeat, repeat;
+        background-position: right .7em top 50%, 0 0;
+        background-size: .65em auto, 100%;
+        padding-right: 2.5em;
+    }
+
+    textarea {
+        resize: vertical; /* Permite redimensionar solo verticalmente */
+        min-height: 80px; /* Altura mínima para las textareas */
+    }
+
+    /* Botón "ADD" y "Submit" */
+    .add-button {
+        background-color: var(--azul-claro);
+        color: var(--blanco);
+        border: none;
+        border-radius: 8px; /* Bordes redondeados */
+        padding: 12px 18px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px; /* Espacio entre icono y texto */
+        height: 50px; /* Altura para alinear con inputs */
+        flex-shrink: 0; /* Evita que se encoja */
+    }
+    .add-button:hover {
+        background-color: var(--azul-oscuro);
+    }
+    .add-button i {
+        font-size: 1.1rem;
+    }
+
+    .form-footer { /* Contenedor para el botón de submit */
+        text-align: center;
+        margin-top: 40px; /* Mayor espacio antes del botón */
+    }
+    .btn-submit {
+        background-color: var(--rojo-brillante);
+        color: var(--blanco);
+        padding: 15px 40px; /* Botón más grande y fácil de pulsar */
+        border: none;
+        border-radius: 30px; /* Más redondeado */
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Sombra para el botón */
+    }
+    .btn-submit:hover {
+        background-color: var(--rojo-oscuro);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15); /* Sombra más pronunciada al pasar el ratón */
+    }
+
+    /* Footer de la página (consistente con otras) */
+    .main-footer-landing {
+        background-color: var(--rojo-oscuro);
+        color: var(--blanco);
+        padding: 30px 0;
+        text-align: center;
+    }
+    .main-footer-landing p {
+        margin-bottom: 0;
+        font-size: 0.9rem;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 992px) {
+        /* Header nav oculto en pantallas pequeñas, como en otras páginas */
+        .header-content .site-navigation {
+            display: none;
+        }
+        .header-content {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .header-content .header-actions {
+            margin-top: 10px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .page-title-section {
+            padding: 60px 0 0;
+        }
+        .page-title-section .section-title {
+            font-size: 2.5rem;
+        }
+        .page-title-section .into-sub-title {
+            font-size: 1.2rem;
+        }
+        .form-section {
+            padding: 2rem 2rem;
+            margin-top: 20px; /* Ajuste si el título es largo y no cabe con margin negativo */
+        }
+        .form-group-row {
+            flex-direction: column; /* Apilar campos en móvil */
+            gap: 15px;
+        }
+        .form-group-row .form-group {
+            min-width: unset; /* Reiniciar min-width */
+            width: 100%;
+        }
+        .add-button {
+            width: 100%; /* Botón "ADD" a ancho completo en móvil */
+            height: auto;
+            padding: 12px 18px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .page-title-section {
+            padding: 40px 0 0;
+        }
+        .page-title-section .section-title {
+            font-size: 2rem;
+        }
+        .page-title-section .into-sub-title {
+            font-size: 1rem;
+        }
+        .form-section {
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        input, select, textarea {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+        .form-group label {
+            font-size: 0.85rem;
+        }
+        .btn-submit {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header-one" id="header">
+      <div class="container header-content">
+          <a class="d-block header-logo-text" onclick="irInicio()">Construyamos Puentes</a>
+          <nav class="site-navigation">
+              <div class="navbar navbar-expand-lg navbar-dark p-0">
+                  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                      <span class="navbar-toggler-icon"></span>
+                  </button>
+                  <div id="navbar-collapse" class="collapse navbar-collapse">
+                      <ul class="nav navbar-nav mr-auto">
+                          <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicio()">Inicio</a></li>
+                          <li class="nav-item dropdown">
+                              <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                              <ul class="dropdown-menu" role="menu">
+                                  <li><a style="cursor: pointer;" onclick="irMVV2()">Mision, Vision y Valores</a></li>
+                                  <li><a style="cursor: pointer;" onclick="irLeyes2()">Leyes de trabajo</a></li>
+                              </ul>
+                          </li>
+                          <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irIngresaRecurso()">Agregar recursos</a></li>
+                          <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irIngresaPuesto()">Agregar puestos </a></li>
+                          <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                            </ul>
+                        </li>
+                      </ul>
+                  </div>
+              </div>
+          </nav>
+          <div class="header-actions">
+              </div>
+      </div>
+  </header>
+  <section class="page-title-section">
+      <div class="container">
+          <h2 class="section-title">Registro de Puesto</h2>
+          <h3 class="into-sub-title">Publica nuevas oportunidades laborales</h3>
+      </div>
+  </section>
+
+  <div class="form-container-wrapper">
+    <div class="form-section">
+      <h2>Ingreso de Recurso</h2> <form id="registro">
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="nombre_puesto">Puesto</label>
+            <input type="text" id="nombre_puesto" name="nombre_puesto" placeholder="Ej: Gerente de Proyectos" />
+          </div>
+          <div class="form-group">
+            <label for="funcion_laboral">Función en la Empresa</label>
+            <input type="text" id="funcion_laboral" name="funcion_laboral" placeholder="Ej: Desarrollo de Software" />
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="nivel">Jerarquía</label>
+            <input type="text" id="nivel" name="nivel" placeholder="Ej: Senior, Junior" />
+          </div>
+          <div class="form-group">
+            <label for="jornada">Jornada</label>
+            <select id="jornada" name="jornada">
+              <option value="Diurna">Diurna</option>
+              <option value="Nocturna">Nocturna</option>
+              <option value="Mixta">Mixta</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="tipo_empleo">Tipo de trabajo</label>
+            <select id="tipo_empleo" name="tipo_empleo">
+              <option value="Presencial">Presencial</option>
+              <option value="Hibrido">Híbrido</option>
+              <option value="Remoto">Remoto</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="beneficios">Beneficios (Opcional)</label>
+            <input type="text" id="beneficios" name="beneficios" placeholder="Ej: Seguro médico, Bono" />
+          </div>
+        </div>
+
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="area">Área</label>
+            <select id="area" name="area">
+              <option value="ciencia">Ciencia</option>
+              <option value="tecnologia">Tecnología</option>
+              <option value="economia">Economía</option>
+              <option value="administracion">Administración</option>
+              <option value="servicios">Servicios</option>
+              <option value="artes">Artes</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="descripcion">Descripción del Puesto</label>
+            <textarea id="descripcion" name="descripcion" rows="3" placeholder="Describe el puesto y responsabilidades"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="requisitos">Requisitos</label>
+            <textarea id="requisitos" name="requisitos" rows="3" placeholder="Enumera las habilidades y calificaciones"></textarea>
+          </div>
+          <div class="form-group" style="display: flex; align-items: flex-end;">
+              <button type="button" class="add-button"><i class="fas fa-plus-circle"></i> ADD</button>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn-submit" onclick="publicar()">Publicar Puesto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="main-footer-landing">
+      <div class="container">
+          <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+      </div>
+  </footer>
+
+<script>
+  // El script JavaScript se mantiene *exactamente* igual en su lógica funcional para no afectar nada.
+  var id_empresa = localStorage.getItem("id");
+  var token = localStorage.getItem("accesstoken");
+  var request = new XMLHttpRequest();
+
+  request.onload = function () {
+    if (request.status == 400) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Su registro no se pudo completar. Por favor, intente de nuevo.'
+      });
+    } else if (request.status == 201) {
+      Swal.fire({
+        icon: 'success',
+        title: '¡Puesto Publicado!',
+        text: 'El puesto ha sido publicado exitosamente.',
+        showConfirmButton: false,
+        timer: 2000
+      }).then(() => {
+        window.location.href = "/indexEmpresa?accesstoken=" + token;
+      });
+    }
+  };
+
+  function publicar() {
+    var requestURL = "/publicarV";
+    var formData = document.forms["registro"];
+    // Validar campos antes de enviar
+    var nombre_puesto = formData["nombre_puesto"].value.trim();
+    var descripcion = formData["descripcion"].value.trim();
+    var requisitos = formData["requisitos"].value.trim();
+    var funcion_laboral = formData["funcion_laboral"].value.trim();
+    var jornada = formData["jornada"].value.trim();
+    var nivel = formData["nivel"].value.trim();
+    var area = formData["area"].value.trim();
+    var tipo_empleo = formData["tipo_empleo"].value.trim();
+
+    if (!nombre_puesto || !descripcion || !requisitos || !funcion_laboral || !jornada || !nivel || !area || !tipo_empleo) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Campos Vacíos',
+            text: 'Por favor, complete todos los campos requeridos.'
+        });
+        return; // Detener la función si hay campos vacíos
+    }
+
+    var strData =
+      "nombre_puesto=" + encodeURIComponent(nombre_puesto) +
+      "&descripcion=" + encodeURIComponent(descripcion) +
+      "&requisitos=" + encodeURIComponent(requisitos) +
+      "&funcion_laboral=" + encodeURIComponent(funcion_laboral) +
+      "&jornada=" + encodeURIComponent(jornada) +
+      "&nivel=" + encodeURIComponent(nivel) +
+      "&beneficios=" + encodeURIComponent(formData["beneficios"].value.trim()) + // Beneficios es opcional, lo codificamos
+      "&area=" + encodeURIComponent(area) +
+      "&disponibilidad=false" + // Asumo que este valor es fijo y no se obtiene del form
+      "&id_empresa=" + id_empresa +
+      "&estado=" + encodeURIComponent(tipo_empleo); // 'estado' mapeado a 'tipo_empleo'
+
+    request.open("POST", requestURL);
+    request.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+    request.responseType = "json";
+    request.send(strData);
+    // formData.reset(); // Considera resetear solo al éxito, no al enviar
+  }
+
+  // Funciones de navegación (añadidas para consistencia del header)
+  function irInicio(){ window.location.href = "/indexEmpresa?accesstoken="+token; }
+  function irIngresaRecurso(){ window.location.href = "/ingresaRecurso?accesstoken="+token; }
+  function irIngresaPuesto(){ window.location.href = "/ingresaPuesto?accesstoken="+token; }
+  function irLeyes2(){ window.location.href = "/leyes2?accesstoken="+token; }
+  function irMVV2(){ window.location.href = "/MVV2?accesstoken="+token; }
+  function cerrarSesion() {
+    Swal.fire({
+        title: '¿Estás seguro?',
+        text: "¿Deseas cerrar la sesión?",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#e2648a',
+        cancelButtonColor: '#8c2641',
+        confirmButtonText: 'Sí, cerrar sesión',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            localStorage.removeItem('accesstoken');
+            localStorage.removeItem('id');
+            window.location.href = '/login';
+        }
+    });
+  }
+</script>
+
+</body>
+</html>

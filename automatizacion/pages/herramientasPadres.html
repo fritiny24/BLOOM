@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Construyamos Puentes - Herramienta para Padres</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Ruleta interactiva para padres: temas de conversación sobre educación sexual." name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="../static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation {
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0;
+        }
+        .navbar {
+            background-color: transparent !important;
+            padding: 0;
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row;
+            margin: 0;
+        }
+        .navbar-nav .nav-item {
+            padding: 0;
+        }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* --- Estilos para la Ruleta Interactiva --- */
+        .roulette-section {
+            padding: 80px 0;
+            background-color: var(--beige);
+            text-align: center;
+        }
+
+        .roulette-section h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-bottom: 20px;
+        }
+
+        .roulette-section p {
+            font-size: 1.1rem;
+            color: var(--texto-general-oscuro);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .roulette-container {
+            position: relative;
+            width: 500px; /* Tamaño de la ruleta */
+            height: 500px;
+            margin: 0 auto 40px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        canvas#wheel {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: 5px solid var(--rojo-brillante); /* Borde de la ruleta */
+            border-radius: 50%;
+            background-color: var(--blanco);
+        }
+
+        .spinner-arrow {
+            position: absolute;
+            top: -30px; /* Posicionar la flecha arriba de la ruleta */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 30px solid var(--rojo-oscuro); /* Color de la flecha */
+            z-index: 10;
+        }
+
+        .spin-button {
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative; /* Para asegurar que esté sobre el canvas si es necesario */
+            z-index: 5;
+        }
+
+        .spin-button:hover {
+            background-color: var(--rojo-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .spin-button:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Pie de página (Footer) */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .roulette-container {
+                width: 350px;
+                height: 350px;
+            }
+            .roulette-section h2 {
+                font-size: 30px;
+            }
+            .roulette-section p {
+                font-size: 1rem;
+            }
+            .spin-button {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            .spinner-arrow {
+                top: -25px;
+                border-left: 15px solid transparent;
+                border-right: 15px solid transparent;
+                border-bottom: 25px solid var(--rojo-oscuro);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .roulette-container {
+                width: 280px;
+                height: 280px;
+            }
+            .roulette-section {
+                padding: 50px 0;
+            }
+            .roulette-section h2 {
+                font-size: 26px;
+            }
+            .roulette-section p {
+                font-size: 0.9rem;
+            }
+            .spin-button {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .spinner-arrow {
+                top: -20px;
+                border-left: 12px solid transparent;
+                border-right: 12px solid transparent;
+                border-bottom: 20px solid var(--rojo-oscuro);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+            <div class="container header-content">
+                <a class="header-logo-text" onclick="irInicio()">Construyamos Puentes</a>
+
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation"
+                            class="navbar-toggler" data-target=".navbar-collapse" data-toggle="collapse" type="button">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <section class="roulette-section">
+            <div class="container">
+                <h2>¿Sobre qué quieres conversar hoy?</h2>
+                <p>Usa nuestra ruleta interactiva para descubrir un tema de educación sexual y abrir la conversación con tus hijos. ¡Gira y deja que la conversación fluya!</p>
+
+                <div class="roulette-container">
+                    <canvas id="wheel" width="500" height="500"></canvas>
+                    <div class="spinner-arrow"></div>
+                </div>
+
+                <button class="spin-button" id="spinButton">Girar la Ruleta</button>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        // Funciones JavaScript de navegación (se mantienen como en las páginas de estudiante/padres)
+        var token = localStorage.getItem('accesstoken');
+
+          // **Funciones de navegación para la página de Padres**
+        function irInicioPadres() {
+            window.location.href = "/indexPadres?accesstoken=" + token; // Nuevo enlace para padres
+        }
+
+        function irRecursosPadres() {
+            window.location.href = "/recursosPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+         function irHerramientas() {
+            window.location.href = "/herramientasPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+        // Se eliminó la función irEmpleos() ya que no es relevante para la página de padres.
+
+        function irLeyesPadres() {
+            window.location.href = "/leyesPadres?accesstoken=" + token; // Nuevo enlace para leyes de padres
+        }
+
+        function irMVVPadres() {
+            window.location.href = "/MVVPadres?accesstoken=" + token; // Nuevo enlace para MVV de padres
+        }
+
+        function alerta() {
+             Swal.fire({
+                title: 'Búsqueda no disponible',
+                text: 'La función de búsqueda estará disponible próximamente.',
+                icon: 'info',
+                confirmButtonColor: '#e2648a',
+                confirmButtonText: 'Entendido'
+            });
+        }
+
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+
+
+        // --- LÓGICA DE LA RULETA INTERACTIVA ---
+        const wheel = document.getElementById('wheel');
+        const spinButton = document.getElementById('spinButton');
+        const ctx = wheel.getContext('2d');
+
+        // Temas para la ruleta
+        const topics = [
+            "Consentimiento y Límites",
+            "Cambios en la Pubertad",
+            "Mitos y Realidades",
+            "Uso de Condones",
+            "Enfermedades de Transmisión Sexual (ITS)",
+            "Prevención de Embarazos",
+            "Comunicación Abierta",
+            "Autocuidado y Autoestima",
+            "Respeto y Diversidad",
+            "Ciberseguridad Sexual",
+            "Salud Sexual y Visitas Médicas",
+            "Presión de Grupo"
+        ];
+
+        // Mini guías para cada tema (el texto HTML se inserta directamente en SweetAlert)
+        const topicGuides = {
+            "Consentimiento y Límites": `
+                <p><strong>¿Qué es?</strong> Enseñar a tus hijos a respetar y a hacer valer sus "sí" y "no" sobre su cuerpo y decisiones, y respetar los de los demás.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Usa ejemplos cotidianos: "Si tu amigo no quiere jugar, hay que respetar su decisión". Explica que su cuerpo les pertenece y nadie debe tocarlos sin su permiso. Refuerza que es válido decir "no".</p>
+            `,
+            "Cambios en la Pubertad": `
+                <p><strong>¿Qué es?</strong> La etapa de desarrollo donde el cuerpo de niños y niñas cambia para madurar sexualmente. Incluye cambios físicos (vello, voz, menstruación) y emocionales (humor, nuevas sensaciones).</p>
+                <p><strong>¿Cómo abordarlo?</strong> Habla antes de que suceda. Explica los cambios físicos de forma natural y clara. Asegura que es normal sentir confusión o vergüenza y que pueden preguntar cualquier cosa. Enfatiza que estás allí para apoyarles.</p>
+            `,
+            "Mitos y Realidades": `
+                <p><strong>¿Qué es?</strong> Desmentir información falsa o engañosa sobre la sexualidad que pueden escuchar de amigos o en internet. Ej: "Una persona no puede quedar embarazada la primera vez" o "El sexo es solo para reproducirse".</p>
+                <p><strong>¿Cómo abordarlo?</strong> Pregúntales qué han escuchado y corrígelos con información precisa. Fomenta el pensamiento crítico y recuérdales buscar información en fuentes confiables, como tú o profesionales de la salud.</p>
+            `,
+            "Uso de Condones": `
+                <p><strong>¿Qué es?</strong> El condón es un método de barrera eficaz para prevenir embarazos no deseados y enfermedades de transmisión sexual (ETS) si se usa correctamente.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Explica por qué es importante (doble protección). Puedes mostrar cómo se coloca y guarda, desmitificando su uso y haciendo énfasis en que es un acto de responsabilidad y cuidado propio y de la pareja.</p>
+            `,
+            "Enfermedades de Transmisión Sexual (ITS)": `
+                <p><strong>¿Qué es?</strong> Son infecciones que se transmiten principalmente a través del contacto sexual. Algunas son silenciosas y pueden tener consecuencias graves si no se tratan.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Habla sobre las ITS más comunes (VIH, VPH, herpes, clamidia) de forma clara, sin alarmar pero con seriedad. Destaca la importancia del uso de condones y las pruebas regulares como medidas de prevención y cuidado de la salud.</p>
+            `,
+            "Prevención de Embarazos": `
+                <p><strong>¿Qué es?</strong> Medidas y métodos para evitar un embarazo no planeado, incluyendo anticonceptivos y la abstinencia.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Conversa sobre las responsabilidades que implica una relación sexual y las opciones anticonceptivas disponibles (condón, pastillas, etc.). Subraya la importancia de tomar decisiones informadas y responsables, y de hablar con confianza si tienen dudas.</p>
+            `,
+            "Comunicación Abierta": `
+                <p><strong>¿Qué es?</strong> Crear un ambiente donde tus hijos se sientan seguros y cómodos para hablar contigo de cualquier tema de sexualidad, sin miedo a ser juzgados o regañados.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Empieza con preguntas sencillas. Escucha activamente sin interrumpir ni juzgar. Comparte tus propios valores, pero también muestra apertura a sus dudas. Hazles saber que siempre pueden acudir a ti.</p>
+            `,
+            "Autocuidado y Autoestima": `
+                <p><strong>¿Qué es?</strong> La relación positiva con el propio cuerpo, la mente y las emociones. Entender que su valor no depende de la apariencia o de la aprobación de otros, y que deben proteger su bienestar físico y emocional.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Fomenta la autoaceptación y el respeto por su cuerpo. Habla sobre los límites personales y la importancia de decir "no" a situaciones que los hagan sentir incómodos o inseguros. Enseña a reconocer y valorar sus emociones.</p>
+            `,
+            "Respeto y Diversidad": `
+                <p><strong>¿Qué es?</strong> Comprender que existen diversas orientaciones sexuales (heterosexual, homosexual, bisexual, etc.) e identidades de género (cisgénero, transgénero, no binario, etc.). Promover la empatía y el respeto hacia todas las personas, sin importar su sexualidad o identidad.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Usa un lenguaje inclusivo y sin prejuicios. Explica que el amor y el respeto son fundamentales en cualquier relación. Anímales a preguntar y a informarse, desmitificando estereotipos y fomentando la tolerancia y la aceptación.</p>
+            `,
+            "Ciberseguridad Sexual": `
+                <p><strong>¿Qué es?</strong> Protegerse de riesgos en línea relacionados con la sexualidad, como el sexting no consensuado, la explotación, el ciberacoso o la exposición a contenido inapropiado.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Habla sobre la privacidad en línea y las consecuencias de compartir imágenes o información personal. Enfatiza que lo que se sube a internet es difícil de borrar. Recuérdales que no deben enviar fotos íntimas y que siempre deben informar si alguien les pide contenido inapropiado o los hace sentir incómodos.</p>
+            `,
+            "Salud Sexual y Visitas Médicas": `
+                <p><strong>¿Qué es?</strong> La importancia de las revisiones médicas periódicas (ginecológicas/urológicas) y las pruebas de ITS para mantener la salud sexual, incluso si no hay síntomas.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Normaliza las visitas al médico. Explica que son parte del cuidado general de la salud. Puedes hablar sobre la vacunación (ej. VPH) y la importancia de la prevención. Ofrece acompañarles si lo necesitan o si tienen preguntas para el profesional.</p>
+            `,
+            "Presión de Grupo": `
+                <p><strong>¿Qué es?</strong> La influencia que ejercen los amigos o compañeros para que se hagan cosas que quizás no se quieren hacer, incluyendo decisiones sobre la sexualidad.</p>
+                <p><strong>¿Cómo abordarlo?</strong> Fortalece su confianza para decir "no" y para tomar decisiones que los hagan sentir seguros y respetados. Habla sobre cómo reconocer la presión y cómo pueden apoyarse en ti o en amigos de confianza. Refuerza que su bienestar es lo más importante.</p>
+            `
+        };
+
+
+        const colors = [
+            "#C1121F", "#003049", "#669BBC", "#FDF0D5", "#780000",
+            "#C1121F", "#003049", "#669BBC", "#FDF0D5", "#780000",
+            "#C1121F", "#003049"
+        ];
+
+        const numSegments = topics.length;
+        const arc = Math.PI / (numSegments / 2);
+        const radius = wheel.width / 2;
+
+        let rotation = 0;
+        let spinning = false;
+
+        function drawWheel() {
+            ctx.clearRect(0, 0, wheel.width, wheel.height);
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 2;
+            ctx.font = 'bold 16px Lexend Deca, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            for (let i = 0; i < numSegments; i++) {
+                const angle = i * arc;
+                ctx.beginPath();
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.moveTo(radius, radius);
+                ctx.arc(radius, radius, radius, angle, angle + arc, false);
+                ctx.lineTo(radius, radius);
+                ctx.fill();
+                ctx.stroke();
+
+                // Dibuja el texto del segmento verticalmente
+                ctx.save();
+                // Traslada al centro del segmento, luego un poco hacia afuera
+                const textX = radius + Math.cos(angle + arc / 2) * (radius * 0.5); // Posición radial del texto
+                const textY = radius + Math.sin(angle + arc / 2) * (radius * 0.5);
+                ctx.translate(textX, textY);
+                
+                // Rota el contexto para que el texto esté verticalmente a lo largo del segmento
+                // (angle + arc / 2) es el ángulo central del segmento. Sumar PI/2 (90 grados) lo pone vertical.
+                // Si quieres que el texto "mire hacia afuera" del centro, esta rotación es buena.
+                // Si quieres que el texto siempre se lea "hacia la flecha", la rotación debe ser relativa a la flecha.
+                // Para "arriba hacia abajo en forma de cono", esta rotación es la más común.
+                ctx.rotate(angle + arc / 2 + Math.PI / 2); 
+                
+                // Dividir el texto en líneas si es muy largo
+                const words = topics[i].split(' ');
+                let currentLine = '';
+                const lineHeight = 20; // Espacio entre líneas
+                const maxLineWidth = radius * 0.8; // Ancho máximo permitido para la línea del texto
+                let offsetY = -((words.length -1) * lineHeight / 2); // Centrar el bloque de texto verticalmente
+
+                for (let j = 0; j < words.length; j++) {
+                    const testLine = currentLine + words[j] + ' ';
+                    const metrics = ctx.measureText(testLine);
+                    const testWidth = metrics.width;
+
+                    if (testWidth > maxLineWidth && j > 0) { // Si la línea es muy larga y no es la primera palabra
+                        ctx.fillStyle = (colors[i % colors.length] === '#FDF0D5' || colors[i % colors.length] === '#669BBC') ? 'var(--texto-general-oscuro)' : 'var(--blanco)';
+                        ctx.fillText(currentLine.trim(), 0, offsetY);
+                        currentLine = words[j] + ' ';
+                        offsetY += lineHeight;
+                    } else {
+                        currentLine = testLine;
+                    }
+                }
+                // Dibuja la última línea
+                ctx.fillStyle = (colors[i % colors.length] === '#FDF0D5' || colors[i % colors.length] === '#669BBC') ? 'var(--texto-general-oscuro)' : 'var(--blanco)';
+                ctx.fillText(currentLine.trim(), 0, offsetY);
+
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            if (spinning) return;
+            spinning = true;
+            spinButton.disabled = true;
+
+            const minRotations = 5;
+            const maxRotations = 10;
+            const finalRotationDegrees = Math.random() * 360;
+            const totalRotation = (minRotations + Math.random() * (maxRotations - minRotations)) * 360 + finalRotationDegrees;
+
+            const duration = 5000;
+            const startTime = performance.now();
+
+            function animateSpin(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOutQuad = progress => progress * (2 - progress);
+                
+                rotation = totalRotation * easeOutQuad(progress);
+                wheel.style.transform = `rotate(${rotation}deg)`;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    spinning = false;
+                    spinButton.disabled = false;
+                    determineWinner();
+                }
+            }
+            requestAnimationFrame(animateSpin);
+        }
+
+        function determineWinner() {
+            // Calcula el ángulo actual de la ruleta en relación a su estado inicial.
+            // La flecha está en la parte superior (0 grados o 360 grados, asumiendo 0 es arriba).
+            // Si la ruleta gira en sentido horario, el tema "ganador" estará a `rotation % 360` grados desde la parte superior.
+            let finalDegrees = rotation % 360;
+            if (finalDegrees < 0) finalDegrees += 360; // Asegura un valor positivo entre 0 y 360
+
+            const segmentAngle = 360 / numSegments;
+            // Calcular qué segmento está bajo la flecha. La flecha apunta a la parte superior central.
+            // Los segmentos se dibujan desde la derecha. Si la flecha apunta hacia arriba (90 grados anti-horario desde la derecha)
+            // o -270 grados horario.
+
+            // El sector ganador es el que "cubre" el punto de la flecha.
+            // La flecha está en la posición "12 en punto". El primer segmento comienza en la posición "3 en punto".
+            // Para determinar el índice:
+            // 1. Invertir la rotación (para ver la ruleta desde el punto de vista de la flecha).
+            // 2. Ajustar el punto cero para que la flecha sea el "inicio" de la cuenta.
+            let adjustedForArrow = (360 - finalDegrees + 270) % 360; // +270 para rotar el 0 a la posición de la flecha
+
+            const winnerIndex = Math.floor(adjustedForArrow / segmentAngle);
+            const winnerTopic = topics[winnerIndex];
+            const guideContent = topicGuides[winnerTopic] || '<p>No hay una guía específica para este tema aún. ¡Pronto estará disponible!</p>';
+
+            Swal.fire({
+                title: '¡Felicitaciones! ✨',
+                html: `<h3>${winnerTopic}</h3><hr>${guideContent}`,
+                icon: 'success',
+                confirmButtonText: '¡Entendido!',
+                confirmButtonColor: 'var(--rojo-brillante)'
+            });
+        }
+
+        // Inicializar la ruleta al cargar la página
+        drawWheel();
+        spinButton.addEventListener('click', spinWheel);
+
+    </script>
+</body>
+</html>

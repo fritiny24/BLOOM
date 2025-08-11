@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Explora y Comenta Recursos</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Explora y comenta recursos de educación sexual para la comunidad">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name=author content="Themefisher">
+    <meta name=generator content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" href="../static/images/favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/solid.css">
+    <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+    <link rel="stylesheet" href="./static/css/style.css">
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px;
+        }
+
+        /* --- Header (Top Bar) --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-img { height: 40px; width: auto; }
+        .header-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation { background-color: transparent !important; }
+        .site-navigation .container { padding: 0; }
+        .navbar { background-color: transparent !important; padding: 0; }
+        .navbar-expand-lg .navbar-nav { flex-direction: row; margin: 0; }
+        .navbar-nav .nav-item { padding: 0; }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* --- Banner Area (Page Title Banner) --- */
+        #banner-area {
+            height: 300px; /* Altura ajustada */
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #banner-area::before { /* Overlay para legibilidad */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+        .banner-text {
+            position: relative;
+            z-index: 1;
+            color: var(--blanco);
+            text-align: center;
+        }
+        .banner-text .banner-heading h1.banner-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--blanco);
+        }
+
+        /* --- Main Content Container for Columns --- */
+        #main-container.main-container {
+            background-color: var(--blanco);
+            padding: 40px 0; /* Menos padding vertical para que el contenido empiece antes */
+        }
+        .container_puestos { /* Contenedor principal de las dos columnas */
+            display: flex;
+            gap: 30px; /* Espacio entre las columnas */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px; /* Padding para los bordes del contenedor */
+        }
+        .column1 { /* Columna de la lista de tarjetas (izquierda) */
+            flex: 2; /* Ocupa 2/3 del ancho */
+            max-height: calc(100vh - 180px); /* Altura máxima para scroll, ajusta según header/footer */
+            overflow-y: auto; /* Permite scroll si el contenido es largo */
+            padding-right: 10px; /* Pequeño padding para el scrollbar */
+            scroll-behavior: smooth;
+        }
+        .column2 { /* Columna de los detalles (derecha) */
+            flex: 1; /* Ocupa 1/3 del ancho */
+            position: sticky; /* Se mantiene en su lugar al hacer scroll */
+            top: 100px; /* Ajusta esto según la altura de tu header */
+            height: fit-content; /* Ocupa solo el alto necesario */
+            max-height: calc(100vh - 120px); /* Altura máxima con scroll, ajusta */
+            overflow-y: auto; /* Permite scroll si los detalles son largos */
+            background-color: var(--gris-claro); /* Fondo claro para el panel de detalles */
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--gris-borde);
+            display: none; /* Oculto por defecto hasta que se seleccione una tarjeta */
+        }
+        .column2.active {
+            display: block; /* Mostrar cuando tenga la clase 'active' */
+        }
+
+        /* --- Títulos de la Sección principal --- */
+        #main-container .text-center .section-sub-title { /* "¡Recursos sobre educación sexual ya disponibles!" */
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+            margin-bottom: 10px;
+            padding-top: 20px; /* Espacio superior */
+        }
+        #main-container .text-center .subtitle-intro { /* Nuevo párrafo introductorio debajo del título principal */
+            font-size: 1.1rem;
+            color: var(--texto-general-claro);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        #main-container .text-center br { display: none; } /* Ocultar los br que pueden generar doble espacio */
+
+
+        /* --- Card List Item (tarjetas de la izquierda) --- */
+        .card-list .card { /* Estilo para las tarjetas individuales en la lista */
+            background: var(--blanco);
+            border: 1px solid var(--gris-borde);
+            border-radius: 10px;
+            padding: 18px 20px;
+            margin-bottom: 15px; /* Espacio entre tarjetas */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left; /* Asegurar alineación a la izquierda */
+        }
+        .card-list .card:hover {
+            background-color: var(--gris-claro); /* Fondo suave al pasar el ratón */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        .card-list .card.active { /* Estilo para la tarjeta seleccionada */
+            border-color: var(--rojo-brillante); /* Borde rojo brillante para la activa */
+            background-color: var(--beige); /* Fondo beige para la activa */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .card-list .card h4 {
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        .card-list .card p {
+            font-size: 0.9rem;
+            color: var(--texto-general-claro);
+            margin-bottom: 3px;
+        }
+
+
+        /* --- Detail Panel (derecha) --- */
+        .detail-content {
+            background-color: var(--blanco);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border: 1px solid var(--gris-borde);
+            /* display: none; -> managed by JS 'active' class */
+        }
+        .detail-content.active {
+            display: block;
+        }
+        .detail-content h4 {
+            color: var(--rojo-brillante);
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .detail-content p.font_p { /* Párrafos de descripción y requisitos */
+            font-size: 1rem;
+            color: var(--texto-general-oscuro);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        .detail-content h5 { /* Títulos de subsección como "Descripción del recurso" */
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--gris-borde); /* Separador visual */
+            padding-bottom: 5px;
+        }
+        .detail-content p.detail-meta-item { /* Estilo para la info de ubicación y publicación */
+            font-size: 0.9rem;
+            color: var(--texto-general-claro);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .detail-content p.detail-meta-item i {
+            color: var(--azul-claro); /* Iconos de meta-información */
+            font-size: 1rem;
+        }
+        /* Ajustes para el contenedorInfo del JS */
+        .detail-content .contenedorInfo {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .detail-content .contenedorInfo .card-body {
+            flex: 1 1 48%; /* Dos columnas */
+            padding: 5px 0;
+            margin-bottom: 0;
+            background: none;
+            box-shadow: none;
+            border: none;
+        }
+        .detail-content .contenedorInfo .card-body p {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+            color: var(--texto-general-oscuro);
+        }
+        .detail-content .contenedorInfo .card-body p strong {
+            color: var(--azul-oscuro);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+
+        /* --- Comentarios Section --- */
+        .detail-content #verComentarios.learn-more {
+            color: var(--rojo-oscuro) !important;
+            margin-bottom: 20px !important;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .detail-content #verComentarios.learn-more:hover {
+            color: var(--rojo-brillante) !important;
+        }
+
+        #espacio_comentar {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gris-borde);
+        }
+        #espacio_comentar h5 {
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .formulario-comentario textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            font-family: 'Lexend Deca', sans-serif;
+            font-size: 0.95rem;
+            background-color: var(--gris-claro);
+            color: var(--texto-general-oscuro);
+            resize: vertical;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        .formulario-comentario textarea:focus {
+            border-color: var(--rojo-brillante);
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.2);
+            background-color: var(--blanco);
+            outline: none;
+        }
+        .formulario-comentario .btn-primary { /* Botón de Comentar */
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .formulario-comentario .btn-primary:hover {
+            background-color: var(--rojo-oscuro);
+        }
+
+        .lista-comentarios ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        .lista-comentarios li {
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+        }
+        .lista-comentarios li p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: var(--texto-general-oscuro);
+        }
+        .lista-comentarios li p.text-font:first-child { /* Fecha del comentario */
+            font-size: 0.8rem;
+            color: var(--texto-general-claro);
+            font-weight: 500;
+        }
+
+
+        /* --- Footer --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav { display: none; }
+            .header-content { justify-content: center; flex-wrap: wrap; }
+            .header-actions { margin-top: 10px; width: 100%; justify-content: center; }
+            #banner-area { height: 250px; }
+            .banner-text .banner-heading h1.banner-title { font-size: 3rem; }
+            #main-container .section-sub-title { font-size: 1.8rem; }
+            .container_puestos { flex-direction: column; gap: 20px; padding: 0 20px; }
+            .column1, .column2 { 
+                max-height: none; /* Desactivar altura fija para scroll */
+                overflow-y: visible; /* Permitir scroll normal del body */
+                padding-right: 0;
+                position: static; /* Desactivar sticky en móvil */
+                top: auto;
+            }
+            .column2 { display: block; /* Mostrar la columna de detalles siempre en móvil */ }
+            .card-list .card.active { /* En móvil, no hay selección persistente, pero el activo puede ser el último clic */
+                border-color: var(--gris-borde); /* Quitar el borde de activa para móvil */
+                background-color: var(--blanco);
+                box-shadow: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            #banner-area { height: 200px; }
+            .banner-text .banner-heading h1.banner-title { font-size: 2.5rem; }
+            #main-container .section-sub-title { font-size: 1.5rem; }
+            .recurso-card { padding: 20px; }
+            .recurso-icon { font-size: 40px; }
+            .recurso-contenido h4 { font-size: 1.2rem; }
+            .recurso-contenido p { font-size: 0.9rem; }
+            .recurso-contenido h5 { font-size: 1rem; }
+            .recurso-contenido .learn-more { font-size: 12px; }
+            .column2 { padding: 15px; }
+            .detail-content h4 { font-size: 1.5rem; }
+            .detail-content p.font_p { font-size: 0.9rem; }
+            .detail-content h5 { font-size: 1rem; }
+            .detail-content p.detail-meta-item { font-size: 0.85rem; }
+            .detail-content .contenedorInfo .card-body { flex: 1 1 100%; }
+            .formulario-comentario textarea { min-height: 60px; }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="body-inner">
+
+        <header id="header" class="header-one">
+            <div class="container header-content">
+                <a class="d-block" onclick="irInicio()">
+                    <img loading="lazy" src="../static/images/belabor_colorized.png" alt="LogoBelabor" class="header-logo-img">
+                </a>
+                
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        
+                        <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicio()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVV1()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyes1()">Leyes</a></li>
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursos()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irEmpleos()">Explora y comenta recursos</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    </div>
+            </div>
+        </header>
+        <div id="banner-area" class="banner-area" style="background-image:url(../static/images/belabor_img_1.jpg)"> <div class="banner-text">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="banner-heading">
+                                <h1 class="banner-title">Recursos</h1>
+                            </div>
+                        </div></div></div></div></div><section id="main-container" class="main-container">
+            <div class="container_puestos">
+                <div class="column1" id="card-list">
+                    <div class="text-center">
+                        <h2 class="section-sub-title">¡Recursos sobre educación sexual ya disponibles!</h2>
+                        <p class="subtitle-intro">Explora guías, artículos, videos y herramientas para crecer en conocimiento y diálogo.</p>
+                    </div>
+                    </div>
+
+                <div class="column2" id="details">
+                    <div id="no-selection-message" style="text-align: center; color: var(--texto-general-claro); margin-top: 50px;">
+                        <i class="fas fa-hand-pointer" style="font-size: 3rem; margin-bottom: 20px; color: var(--azul-claro);"></i>
+                        <p>Haz clic en una tarjeta de recurso para ver sus detalles aquí.</p>
+                    </div>
+                </div>
+            </div>
+        </section></div><footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <button class="btn btn-primary" title="Back to Top">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+    <script src="./static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="./static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="./static/plugins/slick/slick.min.js"></script>
+    <script src="./static/plugins/slick/slick-animation.min.js"></script>
+    <script src="./static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="./static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="./static/plugins/google-map/map.js"></script>
+    <script src="./static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+        var requestURL = "/traer_recursos"; // URL para traer los recursos
+        var request = new XMLHttpRequest();
+        request.open("GET", requestURL);
+        request.responseType = "json";
+        request.send();
+
+        // Lógica de showDetails, verComentarios y comentar para manejar la interacción de las tarjetas
+        function showDetails(cardId, element) { // Pasamos el 'element' completo para usar sus datos
+            // Ocultar mensaje de no selección
+            document.getElementById('no-selection-message').style.display = 'none';
+
+            // Ocultar todos los detalles y remover clase 'active' de las tarjetas
+            const allDetails = document.querySelectorAll('.detail-content');
+            allDetails.forEach(detail => detail.remove()); // Remover los detalles anteriores
+
+            const allCards = document.querySelectorAll('#card-list .card');
+            allCards.forEach(card => card.classList.remove('active'));
+
+            // Crear y mostrar el detalle seleccionado
+            const detailColumn = document.getElementById('details');
+            detailColumn.style.display = 'block'; // Asegura que la columna de detalles esté visible
+
+            const newDetailDiv = document.createElement("div");
+            newDetailDiv.id = `detail-${cardId}`;
+            newDetailDiv.className = 'detail-content active';
+
+            // Reconstruir el contenido del detalle basado en el 'element' pasado
+            // Esto evita que tengas que recrear el HTML dinámicamente en el onload principal
+            let fasIcon = ''; // Icono para el formato del recurso, si lo quieres añadir
+            if(element.area_recurso === "tecnologia"){ fasIcon = "fa-solid fa-computer"; }
+            else if(element.area_recurso === "ciencia"){ fasIcon = "fa-solid fa-flask"; }
+            else if(element.area_recurso === "administracion"){ fasIcon = "fa-solid fa-building"; }
+            else if(element.area_recurso === "servicios"){ fasIcon = "fa-solid fa-bell-concierge"; }
+            else if(element.area_recurso === "artes"){ fasIcon = "fa-solid fa-paintbrush"; }
+            else if(element.area_recurso === "economia"){ fasIcon = "fa-solid fa-money-bill-trend-up"; }
+            else { fasIcon = "fa-solid fa-book"; }
+
+            newDetailDiv.innerHTML = `
+                <h4>${element.nombre_recurso}</h4>
+                <p class="detail-meta-item"><i class="fa-solid fa-tags"></i> &nbsp ${element.nombre}</p> <p class="detail-meta-item"><i class="fa-solid fa-calendar-days"></i> &nbsp Publicado: ${element.jornada}</p> <h5>Descripción del recurso:</h5>
+                <p class="font_p">${element.descripcion}</p>
+                
+                <h5>Temas tratados:</h5>
+                <p class="font_p">${element.requisitos}</p> <h5>Dirigido a:</h5>
+                <p class="font_p">${element.funcion_laboral}</p> <h5>Nivel educativo:</h5>
+                <p class="font_p">${element.nivel}</p>
+                
+                <h5>Formato del recurso:</h5>
+                <p class="font_p"><i class="${fasIcon}"></i> ${element.area_recurso}</p> <a id="verComentariosBtn" class="learn-more" onclick="verComentarios(${element.id}, ${cardId})">
+                    <i class="fa fa-caret-right"></i> Ver comentarios
+                </a>
+                <div id="espacio_comentar${cardId}"></div>
+            `;
+            detailColumn.appendChild(newDetailDiv);
+
+            // Marcar la tarjeta clicada como activa
+            const clickedCard = document.getElementById(`card-${cardId}`);
+            if (clickedCard) {
+                clickedCard.classList.add('active');
+            }
+        }
+
+        request.onload = function () {
+            var recursos = request.response;
+            var cardListContainer = document.getElementById('card-list');
+
+            if (cardListContainer) {
+                recursos.forEach((element, index) => {
+                    var newCardDiv = document.createElement("div");
+                    newCardDiv.id = `card-${index}`; // Usamos un ID único para la tarjeta
+                    newCardDiv.className = 'card';
+                    newCardDiv.onclick = function() { showDetails(index, element); }; // Pasar el elemento completo
+
+                    newCardDiv.innerHTML = `
+                        <h4>${element.titulo_recurso}</h4>
+                        <p>${element.nombre}</p> <p>${element.provincia}, ${element.canton} (${element.estado})</p> `;
+                    cardListContainer.appendChild(newCardDiv);
+                });
+
+                // Mostrar el primer recurso por defecto si existe
+                if (recursos.length > 0) {
+                    showDetails(0, recursos[0]);
+                }
+            }
+        };
+
+        // verComentarios y comentar (Mantenidos intactos en su lógica)
+        function verComentarios(id_recurso, cardId) { // Cambié id_puesto_fk a id_recurso para claridad
+            var requestComentarios = new XMLHttpRequest();
+            var requestURL = "/traer_comentarios?id_puesto_fk=" + id_recurso; // id_puesto_fk es el nombre que usa tu backend
+            requestComentarios.open("GET", requestURL);
+            requestComentarios.responseType = "json";
+            requestComentarios.send();
+
+            var comentarDiv = document.getElementById(`espacio_comentar${cardId}`);
+            comentarDiv.innerHTML = ''; // Limpiar antes de añadir
+
+            var espacio_comentar = document.createElement("div");
+            espacio_comentar.innerHTML = `
+                <h5>Deja tu comentario</h5>
+                <form id="comentario-form-${cardId}" name="comentario" class="formulario-comentario">
+                    <textarea id="comentario-text-${cardId}" placeholder="Deja tu comentario acá..."></textarea>
+                    <button type="button" class="btn btn-primary" onclick="comentar(${id_recurso}, ${cardId})">Comentar</button>
+                </form>
+                <div class="lista-comentarios">
+                    <h5>Comentarios:</h5>
+                    <ul id="comentarios-list-${cardId}"></ul>
+                </div>
+            `;
+            comentarDiv.appendChild(espacio_comentar);
+
+            requestComentarios.onload = function () {
+                var json = requestComentarios.response;
+                var comentariosUl = document.getElementById(`comentarios-list-${cardId}`);
+                if (comentariosUl) {
+                    comentariosUl.innerHTML = ''; // Limpiar comentarios existentes
+                    json.forEach(element => {
+                        var fecha = new Date(element.fecha);
+                        var newLi = document.createElement("li");
+                        newLi.innerHTML = `<p>${fecha.toLocaleDateString()}</p><p>${element.contenido}</p>`; // Formato de fecha
+                        comentariosUl.appendChild(newLi);
+                    });
+                }
+            };
+        }
+
+        function comentar(id_recurso, cardId) { // Cambié id_puesto a id_recurso
+            var requestComentar = new XMLHttpRequest();
+            var requestURL = "/publicarC";
+            var espacio_comentar = document.getElementById(`espacio_comentar${cardId}`);
+            var txt_value_element = document.getElementById(`comentario-text-${cardId}`);
+            var txt_value = txt_value_element ? txt_value_element.value : '';
+
+            if (txt_value.trim() === '') {
+                Swal.fire({
+                    title: "¡Error!",
+                    text: "Tienes que dejar un comentario",
+                    icon: "warning",
+                    confirmButtonColor: "#e2648a",
+                });
+                return;
+            }
+            
+            var strData = "contenido=" + encodeURIComponent(txt_value) + // Usar encodeURIComponent
+                          "&id_puesto_fk=" + id_recurso; // Mantener id_puesto_fk para el backend
+
+            requestComentar.open("POST", requestURL);
+            requestComentar.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            requestComentar.responseType = "json";
+            requestComentar.send(strData);
+
+            requestComentar.onload = function () {
+                if (requestComentar.status === 201 || requestComentar.status === 200) {
+                     Swal.fire({
+                        title: "¡Comentario Publicado!",
+                        text: "Tu comentario ha sido añadido exitosamente.",
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1500,
+                        confirmButtonColor: '#e2648a',
+                    });
+                    txt_value_element.value = ''; // Limpiar el textarea
+                    verComentarios(id_recurso, cardId); // Recargar comentarios
+                } else {
+                    Swal.fire({
+                        title: "Error al Comentar",
+                        text: "Hubo un problema al publicar tu comentario. Inténtalo de nuevo.",
+                        icon: "error",
+                        confirmButtonColor: '#e2648a',
+                    });
+                }
+            };
+            requestComentar.onerror = function() {
+                Swal.fire({
+                    title: "Error de Conexión",
+                    text: "No se pudo conectar con el servidor para publicar el comentario.",
+                    icon: "error",
+                    confirmButtonColor: '#e2648a',
+                });
+            };
+        }
+
+
+        // Tus funciones de navegación y cerrar sesión (manteniendo la lógica original)
+        function irInicio() { window.location.href = "/indexCandidata?accesstoken=" + token; }
+        function irRecursos() { window.location.href = "/recursos?accesstoken=" + token; }
+        function irEmpleos() { window.location.href = "/empleos?accesstoken=" + token; }
+        function irLeyes1() { window.location.href = "/leyes1?accesstoken=" + token; }
+        function irMVV1() { window.location.href = "/MVV1?accesstoken=" + token; }
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

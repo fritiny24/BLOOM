@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Construyamos Puentes - Estudiante</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Plataforma de Educación Sexual para Estudiantes" name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="../static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px; /* Ajustar el ancho del contenedor para una sensación más espaciosa */
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px; /* Asegura que el contenido del header se alinee con el container principal */
+            margin: 0 auto;
+        }
+        /* Elimina los estilos del logo-area y main-hd para usar la nueva estructura del header */
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-img { /* Estilo para tu logo de imagen */
+            height: 40px; /* Ajusta la altura de tu logo */
+            width: auto;
+        }
+        .header-logo-text { /* Si decides usar un logo de texto */
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation { /* Asegura que esta sección no tenga fondo rojo si el header es blanco */
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0; /* Elimina padding extra si existe */
+        }
+        .navbar {
+            background-color: transparent !important; /* Asegura que la navbar no tenga fondo oscuro */
+            padding: 0; /* Elimina padding extra */
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row; /* Asegura que los items estén en fila */
+            margin: 0; /* Elimina márgenes por defecto */
+        }
+        .navbar-nav .nav-item {
+            padding: 0; /* Resetea padding */
+        }
+        .navbar-nav .nav-link { /* Estilo para los links de la navbar */
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important; /* No uppercase como en la otra plantilla */
+            padding: 5px 15px !important; /* Ajusta el padding */
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro); /* Iconos de acción en azul claro */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+        /* No se incluyen botones de login/registro en este header de index de candidato */
+
+
+        /* --- Carousel Section (banner-carousel) --- */
+        .banner-carousel {
+            height: 500px; /* Altura ajustada para el carrusel */
+            background-color: var(--beige); /* Fondo si las imágenes no cargan */
+        }
+        .banner-carousel-item {
+            height: 100%;
+            background-size: cover;
+            background-position: center center;
+            display: flex !important; /* Asegura que slick carousel lo muestre correctamente */
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .banner-carousel-item::before { /* Overlay para mejorar la legibilidad del texto */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay oscuro */
+        }
+        .slider-content {
+            position: relative;
+            z-index: 1; /* Asegura que el contenido esté sobre el overlay */
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+        }
+        .slide-sub-title { /* "Educación Sexual" */
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--blanco);
+            margin-bottom: 15px;
+        }
+        .slide-title-box { /* "Conocé" - Fondo para el título */
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            display: inline-block;
+            padding: 8px 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .slide-title { /* "A safe space", "Un lugar" */
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--blanco);
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+        .slider-description.lead { /* "Para educar" */
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+        .slider.btn.btn-primary.border { /* Botones dentro del carrusel */
+            background-color: transparent;
+            border: 2px solid var(--blanco);
+            color: var(--blanco);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .slider.btn.btn-primary.border:hover {
+            background-color: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+        }
+
+        /* Slick Carousel Navigation/Dots */
+        .slick-dots li button::before {
+            font-size: 12px;
+            color: var(--blanco);
+        }
+        .slick-dots li.slick-active button::before {
+            color: var(--rojo-brillante);
+        }
+        .slick-prev, .slick-next {
+            font-size: 0; /* Ocultar texto por defecto */
+            line-height: 0;
+            position: absolute;
+            top: 50%;
+            display: block;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            transform: translate(0, -50%);
+            cursor: pointer;
+            color: transparent;
+            border: none;
+            outline: none;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+        }
+        .slick-prev::before, .slick-next::before {
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--blanco);
+            line-height: 1;
+        }
+        .slick-prev::before { content: "\f053"; /* fa-chevron-left */ }
+        .slick-next::before { content: "\f054"; /* fa-chevron-right */ }
+        .slick-prev:hover, .slick-next:hover {
+            background-color: var(--rojo-brillante);
+        }
+        .slick-prev { left: 20px; }
+        .slick-next { right: 20px; }
+
+
+        /* --- Section: ¿Por qué este proyecto? y ¿En qué ayudamos? --- */
+        .section-why-what { /* Nueva clase para esta sección específica */
+            background-color: var(--beige); /* Fondo en beige, similar a la landing page */
+            padding: 60px 0;
+        }
+        .section-title-large { /* Título general de sección */
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .section-why-what .col-lg-6 h2, .section-why-what .col-lg-6 h3 { /* Títulos dentro de columnas, alineados a la izquierda */
+            text-align: left;
+            color: var(--rojo-oscuro); /* Color específico para estos títulos */
+        }
+        .section-why-what .col-lg-6 p { /* Párrafos dentro de columnas */
+            color: var(--azul-oscuro); /* Texto en azul oscuro */
+            font-size: 16px;
+        }
+        
+        .benefit-item-grid { /* Usado para los 4 beneficios con iconos */
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .benefit-item-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background-color: var(--blanco); /* Fondo de cada beneficio */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .benefit-item-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .benefit-item-content i {
+            font-size: 2.5rem;
+            color: var(--rojo-brillante); /* Color de iconos */
+            flex-shrink: 0;
+        }
+        .benefit-item-content strong {
+            color: var(--rojo-oscuro); /* Color para el texto en negrita */
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .benefit-item-content span {
+            font-size: 0.95rem;
+            color: var(--texto-general-claro); /* Color para el texto descriptivo */
+        }
+
+        /* Estilo específico para el alert */
+        .alert-info-custom {
+            background-color: var(--azul-claro) !important;
+            border-left: 6px solid var(--rojo-oscuro) !important;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            color: var(--blanco);
+        }
+        .alert-info-custom strong {
+            color: var(--rojo-oscuro) !important;
+        }
+        .alert-info-custom p {
+             color: var(--blanco) !important; /* Asegurar que el texto sea blanco */
+             margin-bottom: 0;
+             font-size: 1rem;
+        }
+
+
+        /* --- Section: EXPLORÁ, CONVERSÁ, APRENDÉ --- */
+        .section-explora { /* Nueva clase para esta sección específica */
+            background-color: var(--rojo-oscuro); /* Fondo de sección en rojo oscuro */
+            padding: 80px 0;
+            text-align: center;
+        }
+        .section-explora .section-title-large {
+            color: var(--blanco);
+            margin-bottom: 20px;
+        }
+        .section-explora p.subtitle {
+            font-size: 18px;
+            color: var(--beige); /* Párrafo en beige para contraste */
+            margin-bottom: 50px;
+        }
+
+        /* Tus estilos originales para .card.educativa (adaptados a la paleta) */
+        .card.educativa {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 30px 20px;
+            background-color: var(--blanco);
+            text-align: center;
+            border-radius: 12px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); /* Sombra añadida */
+        }
+        .card.educativa:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        .card.educativa i {
+            font-size: 36px;
+            color: var(--rojo-brillante); /* Adaptado a rojo brillante */
+            margin-bottom: 15px;
+        }
+        .card.educativa h5 {
+            font-weight: 700;
+            color: var(--azul-oscuro); /* Adaptado a azul oscuro */
+            margin-bottom: 10px;
+        }
+        .card.educativa p {
+            color: var(--texto-general-claro); /* Adaptado a azul claro */
+            font-size: 15px;
+            margin-bottom: 0;
+        }
+
+        /* --- Footer --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro); /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav {
+                display: none; /* Ocultar navegación principal en pantallas pequeñas */
+            }
+            .header-content {
+                justify-content: center; /* Centrar logo y acciones */
+                flex-wrap: wrap; /* Permitir que se envuelvan */
+            }
+            .header-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+            .banner-carousel {
+                height: 400px;
+            }
+            .slide-title {
+                font-size: 2.5rem;
+            }
+            .slide-sub-title {
+                font-size: 1.8rem;
+            }
+            .slider-description.lead {
+                font-size: 1.2rem;
+            }
+            .slick-prev, .slick-next {
+                width: 30px;
+                height: 30px;
+            }
+            .slick-prev::before, .slick-next::before {
+                font-size: 16px;
+            }
+            .section-title-large {
+                font-size: 30px;
+            }
+            .section-why-what .col-lg-6 h2, .section-why-what .col-lg-6 h3 {
+                font-size: 28px;
+            }
+            .section-explora .section-title-large {
+                font-size: 30px;
+            }
+            .section-explora p.subtitle {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .banner-carousel {
+                height: 300px;
+            }
+            .slide-title {
+                font-size: 2rem;
+            }
+            .slide-sub-title {
+                font-size: 1.5rem;
+            }
+            .slider-description.lead {
+                font-size: 1rem;
+            }
+            .slider.btn.btn-primary.border {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .slick-prev, .slick-next {
+                display: none !important; /* Ocultar flechas en móvil si es muy estrecho */
+            }
+            .section-title-large {
+                font-size: 26px;
+            }
+            .section-why-what .col-lg-6 h2, .section-why-what .col-lg-6 h3 {
+                font-size: 24px;
+            }
+            .benefit-item-grid {
+                grid-template-columns: 1fr; /* Una columna en móvil */
+            }
+            .section-explora .section-title-large {
+                font-size: 26px;
+            }
+            .section-explora p.subtitle {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+            <div class="container header-content">
+                <a class="header-logo-text" onclick="irInicio()">Construyamos Puentes</a>
+
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation"
+                            class="navbar-toggler" data-target=".navbar-collapse" data-toggle="collapse" type="button">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="irMVV1()" style="cursor: pointer;">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" onclick="irLeyes1()" style="cursor: pointer;">Leyes</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irOP1()" style="cursor: pointer;">opiniones</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irRecursos()" style="cursor: pointer;">Recursos</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irEmpleos()" style="cursor: pointer;">Explora y comenta recursos</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+                    </div>
+            </div>
+        </header>
+        <div class="banner-carousel banner-carousel-1 mb-0">
+            <div class="banner-carousel-item" style="background-image:url(../static/images/slider-main/bg9.jpg)">
+                <div class="slider-content">
+                    <div class="container h-100">
+                        <div class="row align-items-center h-100">
+                            <div class="col-md-12 text-center">
+                                <h3 class="slide-sub-title" data-animation-in="slideInRight">Educación Sexual</h3>
+                                <h2 class="slide-title" data-animation-in="slideInDown">Un espacio</h2>
+                                <h3 class="slide-sub-title" data-animation-in="slideInLeft">Para ti</h3>
+                                <p class="slider-description lead" data-animation-in="slideInRight">Accede a recursos y la comunidad</p>
+                                <p data-animation-in="slideInLeft" data-duration-in="1.2">
+                                    <a class="slider btn btn-primary border" onclick="irEmpleos()" style="cursor: pointer;">Explora y Comenta</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-carousel-item" style="background-image:url(../static/images/slider-main/bg8.jpg)">
+                <div class="slider-content text-left">
+                    <div class="container h-100">
+                        <div class="row align-items-center h-100">
+                            <div class="col-md-12">
+                                <h2 class="slide-title-box" data-animation-in="slideInDown">Conocé</h2>
+                                <h3 class="slide-title" data-animation-in="fadeIn">Nuevos</h3>
+                                <h3 class="slide-sub-title" data-animation-in="slideInLeft">Recursos</h3>
+                                <p class="slider-description lead" data-animation-in="slideInRight">Guías, artículos y herramientas</p>
+                                <p data-animation-in="slideInRight">
+                                    <a class="slider btn btn-primary border" onclick="irRecursos()" style="cursor: pointer;">Ver Recursos</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="banner-carousel-item" style="background-image:url(../static/images/slider-main/bg11.jpg)">
+                <div class="slider-content text-right">
+                    <div class="container h-100">
+                        <div class="row align-items-center h-100">
+                            <div class="col-md-12">
+                                <h2 class="slide-title" data-animation-in="slideInDown">Tus</h2>
+                                <h3 class="slide-sub-title" data-animation-in="fadeIn">Derechos</h3>
+                                <p class="slider-description lead" data-animation-in="slideInRight">Leyes que te protegen</p>
+                                <div data-animation-in="slideInLeft">
+                                    <a class="slider btn btn-primary border" onclick="irLeyes1()" style="cursor: pointer;">Ver Leyes</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <section class="section-why-what">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <h2 class="section-title-large">¿Por qué este proyecto?</h2>
+                        <p style="font-size: 16px; color: var(--azul-oscuro);">Este proyecto nace del deseo de crear un puente real
+                            entre padres, madres y estudiantes para hablar de sexualidad de forma clara, afectiva y sin
+                            prejuicios. Sabemos que muchas familias desean hacerlo, pero no saben cómo. Por eso
+                            diseñamos este espacio: accesible, humano y acompañado por profesionales.</p>
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-3">
+                                <div class="benefit-item-content">
+                                    <i class="fas fa-comments"></i>
+                                    <div>
+                                        <strong>Diálogo real</strong>
+                                        <span>Promovemos conversaciones abiertas y sinceras en el hogar.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="benefit-item-content">
+                                    <i class="fas fa-hands-helping"></i>
+                                    <div>
+                                        <strong>Apoyo conjunto</strong>
+                                        <span>Escuela y familia trabajando juntas.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="benefit-item-content">
+                                    <i class="fas fa-book-reader"></i>
+                                    <div>
+                                        <strong>Recursos confiables</strong>
+                                        <span>Información basada en evidencia, adaptada a la realidad local.</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="benefit-item-content">
+                                    <i class="fas fa-child"></i>
+                                    <div>
+                                        <strong>Pensado en ellos</strong>
+                                        <span>Todo está orientado al bienestar de los adolescentes.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <h3 class="section-title-large" style="text-align: left;">¿En qué ayudamos?</h3>
+                        <p style="font-size: 16px; color: var(--azul-oscuro);">Creamos este espacio para acompañar a las familias en el proceso
+                            educativo afectivo sexual. Aquí vas a encontrar ideas para hablar sin miedo, materiales para
+                            aprender en casa y guía profesional sin tabúes.</p>
+                        <div class="alert-info-custom mt-4">
+                            <strong>✔ Información basada en evidencia</strong><br />
+                            <p>Accedé a contenido actualizado y adaptado a tu realidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section-explora">
+            <div class="container">
+                <h2 class="section-title-large">EXPLORÁ, CONVERSÁ, APRENDÉ</h2>
+                <p class="subtitle">Un espacio seguro para fortalecer la comunicación y el aprendizaje afectivo</p>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-heart"></i>
+                            <h5>COMUNICACIÓN CON TUS HIJOS</h5>
+                            <p>Descubrí cómo hablar sin miedo, con cariño y claridad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-ear-listen"></i>
+                            <h5>ESCUCHA ACTIVA</h5>
+                            <p>Aprendé a escuchar sin juzgar y generar confianza verdadera.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-user-shield"></i>
+                            <h5>CONSENTIMIENTO Y LÍMITES</h5>
+                            <p>Enseñá con respeto y claridad el valor del autocuidado.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-rainbow"></i>
+                            <h5>DIVERSIDAD E IDENTIDAD</h5>
+                            <p>Información confiable para hablar sobre orientación e identidad.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-file-download"></i>
+                            <h5>RECURSOS DESCARGABLES</h5>
+                            <p>Accedé a guías y ejercicios para aplicar en casa.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card educativa">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <h5>APOYO EMOCIONAL</h5>
+                            <p>Conocé cuándo y cómo pedir ayuda a profesionales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        </div><footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        // Tus funciones JavaScript originales, intactas.
+        var token = localStorage.getItem('accesstoken'); // Asegura que el token se obtenga aquí.
+
+        // Lógica de traer_vacantes (se mantiene como la proporcionaste, aunque no visible en este HTML)
+        var requestURL = "/traer_vacantes";
+        var request = new XMLHttpRequest();
+        request.open("GET", requestURL);
+        request.responseType = "json";
+        request.send();
+
+        request.onload = function () {
+            var vacantes = request.response;
+            var campos = document.getElementById('espaciovacantes'); // Este ID no existe en el HTML de esta página.
+
+            if (campos) { // Agrego una verificación para evitar errores si 'campos' es null
+                vacantes.forEach(element => {
+                    var newDiv = document.createElement("div");
+                    newDiv.id = 'sol-' + element.id;
+                    newDiv.className = 'col-lg-4 col-md-6 shuffle-item';
+                    newDiv.innerHTML = '<div class="card-header p-0 bg-transparent" id="headingTwo">' +
+                        '<h2 class="mb-0">' +
+                        '<button class="btn btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#' + element.area + '" aria-expanded="false" aria-controls="' + element.area + '">' + element.nombre_puesto + '</button>' +
+                        '</h2>' +
+                        '</div>' +
+                        '<div id="' + element.area + '" class="collapse" aria-labelledby="headingTwo" data-parent="#our-values-accordion">' +
+                        '<div class="card-body">' +
+                        '' + element.descripcion +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Requisitos: </p><p>' + element.requisitos + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Recomendaciones: </p><p>' + element.recomendaciones + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Localidad: </p><p>' + element.localidad + '</p>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Función laboral: </p><p>' + element.funcion_laboral + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Jornada: </p><p>' + element.tipo_empleo + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Antigüedad: </p><p>' + element.nivel + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Area: </p><p>' + element.area + '</p>' +
+                        '</div>' +
+                        '</div>';
+                    campos.appendChild(newDiv);
+                });
+            }
+        };
+
+        // Tus funciones de navegación y cerrar sesión
+        function irInicio() {
+            window.location.href = "/indexCandidata?accesstoken=" + token;
+        }
+
+        function irRecursos() {
+            window.location.href = "/recursos?accesstoken=" + token;
+        }
+
+        function irEmpleos() {
+            window.location.href = "/empleos?accesstoken=" + token;
+        }
+                              
+        function irLeyes1() {
+            window.location.href = "/leyes1?accesstoken=" + token;
+        }
+
+        function irMVV1() {
+            window.location.href = "/MVV1?accesstoken=" + token;
+        }
+
+        function irSolicitudes() {
+            window.location.href = "/solicitudes?accesstoken=" + token;
+        }
+         function irOP1() {
+            window.location.href = "/OP1?accesstoken=" + token;
+        }
+
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+
+        // Inicialización de Slick Carousel
+        $(document).ready(function(){
+            $('.banner-carousel').slick({
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 5000,
+                arrows: true,
+                dots: true,
+                fade: true, /* Añadir un efecto de desvanecimiento entre slides */
+                cssEase: 'linear',
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            arrows: false,
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+</body>
+</html>

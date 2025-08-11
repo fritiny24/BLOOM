@@ -1,0 +1,83 @@
+.font_p{
+    font-size: 12px;
+  }
+  
+    .container_puestos {
+      display: flex;
+      width: 90%;
+      height: 100vh;
+      margin: auto;
+  }
+  
+  .column1 {
+      overflow-y: auto;  /* Añadir scroll si el contenido desborda verticalmente */
+      max-height: 100vh;  /* Altura máxima de la columna de detalles */
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+  }
+  
+  .column2 {
+      overflow-y: auto;  /* Añadir scroll si el contenido desborda verticalmente */
+      max-height: 100vh;  /* Altura máxima de la columna de detalles */
+      flex: 1;
+      padding: 50px;
+  }
+  
+  .column2::-webkit-scrollbar {
+      width: 10px;
+  }
+  
+  .column2::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 5px;
+  }
+  
+  .column2::-webkit-scrollbar-thumb:hover {
+      background-color: #aaa;
+  }
+  
+  
+  #card-list {
+      background-color: #780000 !important; 
+  }
+  
+  .card {
+      background-color: white;
+      /*margin-bottom: 10px;*/
+      padding: 20px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+  }
+  
+  .card:hover {
+      background-color: #eaeaea;
+  }
+  
+  .detail-content {
+      display: none;
+  }
+  
+  .active {
+      display: block;
+  }
+
+
+@media (max-width: 700px) {
+    .container_puestos {
+        
+        flex-direction: column; /* Cambiar disposición a columna */
+    }
+
+    .column1, .column2 {
+        
+        max-height: auto; /* Ajustar altura para apilamiento vertical */
+        width: 100%; /* Asegurarse de que ocupen el 100% del ancho */
+    }
+
+    .column1 {
+        max-height: 145px;
+    }
+
+}

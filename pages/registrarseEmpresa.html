@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Registro de Administrador - Construyamos Puentes</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-fondo: #F5F7FA; /* Tu color de fondo original */
+            --gris-borde-claro: #E0E0E0; /* Un gris más claro para bordes de campo */
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            background-color: var(--beige); /* Usar beige para un fondo más cálido, como en la landing */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            box-sizing: border-box;
+            color: var(--texto-general-oscuro);
+        }
+
+        .registro-card {
+            background-color: var(--blanco); /* Fondo de la tarjeta en blanco */
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px; /* Ancho ajustado para que sea más compacto */
+            width: 100%;
+            margin: 0 auto; /* Centrar la tarjeta */
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15); /* Sombra moderna */
+            display: flex; /* Usar flexbox para organizar el contenido */
+            flex-direction: column;
+            align-items: center; /* Centrar elementos horizontalmente */
+            text-align: center; /* Centrar texto principal */
+        }
+
+        .registro-card h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--rojo-brillante); /* Título en rojo brillante */
+            margin-bottom: 25px; /* Más espacio debajo del título */
+            line-height: 1.2;
+        }
+
+        .registro-form-group { /* Agrupación para cada label e input */
+            margin-bottom: 15px; /* Espacio entre grupos */
+            width: 100%; /* Ocupar todo el ancho disponible */
+            text-align: left; /* Alinear labels a la izquierda */
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--azul-oscuro); /* Labels en azul oscuro */
+            margin-bottom: 8px; /* Espacio entre label y input */
+            display: block; /* Asegura que la label ocupe su propia línea */
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            border-radius: 10px; /* Bordes redondeados */
+            border: 1px solid var(--gris-borde-claro); /* Borde sutil */
+            padding: 12px 15px; /* Más padding para los inputs */
+            font-size: 1rem;
+            background-color: var(--gris-claro); /* Fondo suave para los campos */
+            color: var(--texto-general-oscuro);
+            transition: all 0.2s ease-in-out;
+            box-shadow: none; /* Eliminar sombras de Bootstrap */
+        }
+        .form-control::placeholder {
+            color: var(--texto-general-claro);
+            opacity: 0.7;
+        }
+        .form-control:focus {
+            border-color: var(--rojo-brillante);
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.2); /* Sombra de enfoque */
+            background-color: var(--blanco);
+            outline: none;
+        }
+
+        .btn-registro {
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            border: none;
+            border-radius: 10px; /* Bordes redondeados */
+            width: 100%;
+            padding: 14px 20px; /* Más padding para el botón */
+            margin-top: 30px; /* Más espacio antes del botón */
+            font-weight: 700; /* Más negrita */
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-registro:hover {
+            background-color: var(--rojo-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Estilos SweetAlert2 para que coincidan con la paleta */
+        .swal2-popup .swal2-title {
+            color: var(--azul-oscuro) !important;
+        }
+        .swal2-popup .swal2-warning {
+            border-color: var(--rojo-brillante) !important;
+        }
+        .swal2-popup .swal2-warning-icon {
+            color: var(--rojo-brillante) !important;
+        }
+        .swal2-popup .swal2-confirm {
+            background-color: var(--rojo-brillante) !important;
+            color: var(--blanco) !important;
+        }
+        .swal2-popup .swal2-confirm:focus {
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.4) !important;
+        }
+        .swal2-popup .swal2-success .swal2-success-ring {
+            border-color: var(--azul-claro) !important;
+        }
+        .swal2-popup .swal2-success .swal2-success-line-tip,
+        .swal2-popup .swal2-success .swal2-success-line-long {
+            background-color: var(--azul-claro) !important;
+        }
+
+
+        @media (max-width: 768px) {
+            .registro-card {
+                padding: 30px 25px; /* Reducir padding en móvil */
+                border-radius: 15px;
+            }
+            .registro-card h2 {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+            .form-label {
+                font-size: 0.9rem;
+            }
+            .form-control {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            .btn-registro {
+                padding: 12px 15px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="registro-card">
+        <h2 class="text-center mb-4">Registro de Administrador</h2>
+        <form id="registro" class="row"> <div class="col-md-6 mb-3 registro-form-group">
+                <label for="cedula_juridica" class="form-label">Cédula </label>
+                <input type="text" class="form-control" id="cedula_juridica" name="cedula_juridica" required>
+            </div>
+            <div class="col-md-6 mb-3 registro-form-group">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" id="nombre" name="nombre" required>
+            </div>
+            <div class="col-md-6 mb-3 registro-form-group">
+                <label for="provincia" class="form-label">Provincia</label>
+                <input type="text" class="form-control" id="provincia" name="provincia" required>
+            </div>
+            <div class="col-md-6 mb-3 registro-form-group">
+                <label for="canton" class="form-label">Cantón</label>
+                <input type="text" class="form-control" id="canton" name="canton" required>
+            </div>
+            <div class="col-md-6 mb-3 registro-form-group">
+                <label for="telefono" class="form-label">Teléfono</label>
+                <input type="text" class="form-control" id="telefono" name="telefono" required>
+            </div>
+            <div class="col-md-6 mb-3 registro-form-group">
+                <label for="correo" class="form-label">Correo electrónico</label>
+                <input type="text" class="form-control" id="correo" name="correo" required>
+            </div>
+            <div class="col-md-12 mb-3 registro-form-group"> <label for="clave" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="clave" name="clave" required>
+            </div>
+            <div class="col-12"> <button type="button" class="btn btn-registro" onclick="registrar()">Crear cuenta</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../static/js/script.js"></script> <script>
+    // Tu lógica JavaScript original para el registro, intacta.
+    var requestURL = ""; // Tu URL de requestURL se mantiene vacía como la proporcionaste
+    var request = new XMLHttpRequest();
+
+    request.onload = function () {
+        if (request.status == 400) { 
+            Swal.fire({
+                title: "Error de Registro",
+                text: "Su registro no se pudo completar. Por favor, intente de nuevo.",
+                icon: "error",
+                confirmButtonColor: "#e2648a"
+            });
+        } else if (request.status == 201) {
+            Swal.fire({
+                title: "¡Registro Exitoso!",
+                text: "Su cuenta de administrador ha sido creada.",
+                icon: "success",
+                showConfirmButton: false,
+                timer: 2000 // Redirige después de 2 segundos
+            }).then(() => {
+                window.location.href = "/login";
+            });
+        }
+    };
+
+    function registrar() {
+        var formData = document.forms['registro'];
+        // Validación de campos antes de enviar
+        var cedula_juridica = formData.elements['cedula_juridica'].value.trim();
+        var nombre = formData.elements['nombre'].value.trim();
+        var provincia = formData.elements['provincia'].value.trim();
+        var canton = formData.elements['canton'].value.trim();
+        var telefono = formData.elements['telefono'].value.trim();
+        var correo = formData.elements['correo'].value.trim();
+        var clave = formData.elements['clave'].value.trim();
+
+        if (!cedula_juridica || !nombre || !provincia || !canton || !telefono || !correo || !clave) {
+            Swal.fire({
+                title: "Campos Vacíos",
+                text: "Por favor, llene todos los campos requeridos.",
+                icon: "warning",
+                confirmButtonColor: "#e2648a"
+            });
+            return;
+        }
+
+        var requestURL = "/eregistrarse"; // Definido aquí, como en tu código original
+        var strData = "cedula_juridica=" + encodeURIComponent(cedula_juridica) + 
+            "&nombre=" + encodeURIComponent(nombre) +
+            "&telefono=" + encodeURIComponent(telefono) +
+            "&correo=" + encodeURIComponent(correo) +
+            "&clave=" + encodeURIComponent(clave) +
+            "&provincia=" + encodeURIComponent(provincia) +
+            "&canton=" + encodeURIComponent(canton);
+
+        console.log(strData); // Para depuración
+
+        request.open("POST", requestURL);
+        request.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+        request.responseType = "json";
+        request.send(strData);
+        // formData.reset(); // Si quieres resetear el formulario solo después de un registro exitoso, no inmediatamente.
+    }
+
+    // Tu función previewImage se mantiene, aunque no hay input de tipo 'file' para imágenes en este formulario.
+    function previewImage(event) {
+        const imagePreview = document.getElementById('image-preview');
+        const file = event.target.files[0];
+        const reader = new FileReader();
+        reader.onload = function() {
+            imagePreview.src = reader.result;
+            imagePreview.style.display = 'block';
+        };
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    }
+</script>
+</body>
+</html>

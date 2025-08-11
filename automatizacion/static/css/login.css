@@ -1,0 +1,158 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,500i,600,600i,700,700i,800|Open+Sans:400,400i,600,600i,700,700i,800&display=swap);
+@font-face {
+  font-family: belganAesthetic;
+  src: url(Belgant\ Aesthetic.otf);
+}
+
+@import url(https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,500i,600,600i,700,700i,800|Open+Sans:400,400i,600,600i,700,700i,800&display=swap);
+@font-face {
+  font-family: belganAesthetic;
+  src: url(Belgant\ Aesthetic.otf);
+}
+
+body{
+    background-color: rgb(230, 226, 226);
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;     
+}
+.solid-bg {
+    background: white !important;
+}
+.cuadroInformacion{
+    border-top: 4px solid #faacc4;
+    background-color: #ffeaf0;
+    width: 65%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+
+}
+.cuadroInputs{
+    font-weight: 300;
+    width: 100%; 
+    padding: 50px;
+}
+
+.fontLiviana{
+    font-weight: 800;
+    font-size: 40px;
+    color: #d170b9;
+    font-family: 'belganAesthetic' !important;
+    margin: 0;
+}
+
+.btn-login
+{
+    background-color: #8c2641 !important;
+}
+
+.btn-primary {
+    border: 0 !important;
+    border-radius: 3px !important;
+    padding: 12px 20px 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    font-family: "Montserrat", sans-serif !important;
+    transition: 350ms !important;
+    font-size: 14px !important;
+    background: #faacc4 !important;
+}
+.custom-input:focus {
+    border-color: #faacc4!important; /* Cambia este valor por el color que prefieras */
+    box-shadow: 0 0 0 0.2rem #cc8ebc96 !important; /* Opcional: modifica también la sombra alrededor */
+}
+.fontGruesa2{
+    font-weight: 900;
+    font-size: 40px;
+    font-family: 'belganAesthetic' !important;
+    color: #d170b9;
+    margin: auto;
+}
+.contenedorPrincipal{
+    margin: auto;
+    margin-top: 50px;
+    border: #faacc4 2px;
+}
+
+
+.shuffle-btn-group {
+    margin: 40px 0 30px !important;
+  }
+
+.dropdown-item:hover{
+   background-color: red !important;
+}
+
+.cuadroInformacion2{
+    background-image: url('../img/fondoLogin.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    background-position: center;
+    padding: 30px;
+    background-color: #F5C8F0;
+    width: 100%;
+
+}
+
+
+.contenedor {
+    width: 600px;
+    height: 100px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    position: relative;
+    margin-left: 10px;
+
+}
+
+@media (max-width: 1000px){
+    .cuadroInformacion {
+        border-top: 4px solid #faacc4;
+        background-color: #ffeaf0;
+        width: 85%;
+        margin: auto;
+        display: flex;
+        justify-content: center;
+    
+    }
+    
+    }
+
+@media (max-width: 800px){
+    .cuadroInformacion {
+        border-top: 4px solid #faacc4;
+        background-color: #ffeaf0;
+        width: 75%;
+        margin: auto;
+        display: flex;
+        justify-content: center;
+    
+    }
+    .cuadroInformacion2{
+        display: none;
+    }
+    body{
+        background-image: url('../img/fondoLogin.jpg') !important;
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+        background-position: center;
+    
+    }
+    
+    }
+
+    @media (max-width: 600px){
+        .cuadroInformacion {
+            border-top: 4px solid #faacc4;
+            background-color: #ffeaf0;
+            width: 80%;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+                }
+        
+        }

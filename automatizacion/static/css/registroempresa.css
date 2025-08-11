@@ -1,0 +1,152 @@
+@import url(https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,500i,600,600i,700,700i,800|Open+Sans:400,400i,600,600i,700,700i,800&display=swap);
+@font-face {
+  font-family: belganAesthetic;
+  src: url(Belgant\ Aesthetic.otf);
+}
+
+@import url(https://fonts.googleapis.com/css?family=Montserrat:300,400,400i,500,500i,600,600i,700,700i,800|Open+Sans:400,400i,600,600i,700,700i,800&display=swap);
+@font-face {
+  font-family: belganAesthetic;
+  src: url(Belgant\ Aesthetic.otf);
+}
+
+body{
+    background-color: #732634 !important;
+    font-family: "Open Sans", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;     
+}
+.solid-bg {
+    background: #732634 !important;
+}
+
+p
+{
+    color: #fff !important;
+}
+
+.btn-registro
+{
+    background-color: #732634 !important;
+    color: #fff !important;
+}
+
+.shuffle-btn-group.empresa-group
+{
+    border-bottom: 3px solid #d9b4be !important;
+}
+.cuadroInformacion{
+    border-top: 5px solid #d9b4be;
+    padding: 40px;
+    background-color: #8c2641;
+    width: 35%;
+    margin: auto;
+
+}
+.cuadroInputs{
+    font-weight: 300;
+}
+
+.title-empresa
+{
+    color: #fff !important;
+}
+
+.sub-title-empresa
+{
+    color: #fff !important;
+}
+
+.fontLiviana{
+    font-weight: 800;
+    font-size: 40px;
+    color: #d170b9;
+    font-family: 'belganAesthetic' !important;
+    margin: 0;
+}
+
+.btn-primary {
+    border: 0 !important;
+    border-radius: 3px !important;
+    padding: 12px 20px 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    color: #fff !important;
+    font-family: "Montserrat", sans-serif !important;
+    transition: 350ms !important;
+    font-size: 14px !important;
+    
+}
+.custom-input:focus {
+    border-color: #cc8ebd !important; /* Cambia este valor por el color que prefieras */
+    box-shadow: 0 0 0 0.2rem #cc8ebc96 !important; /* Opcional: modifica también la sombra alrededor */
+}
+.fontGruesa2{
+    font-weight: 900;
+    font-size: 40px;
+    font-family: 'belganAesthetic' !important;
+    color: #d170b9;
+    margin: auto;
+}
+.contenedorPrincipal{
+    margin: auto;
+    margin-top: 50px;
+}
+
+
+.shuffle-btn-group {
+    margin: 40px 0 30px !important;
+  }
+
+.dropdown-item:hover{
+   background-color: red !important;
+}
+
+.contenedor {
+    width: 600px;
+    height: 100px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    position: relative;
+    margin-left: 10px;
+
+}
+
+label
+{
+    color: #fff !important;
+}
+
+
+@media (max-width: 1200px){
+    .cuadroInformacion {
+        border-top: 5px solid #d9b4be;
+        padding: 40px;
+        background-color: #8c2641;
+        width: 50%;
+        margin: auto;
+        }
+    
+    }
+
+@media (max-width: 850px){
+    .cuadroInformacion {
+        border-top: 5px solid #d9b4be;
+        padding: 40px;
+        background-color: #8c2641;
+        width: 60%;
+        margin: auto;
+    }
+    
+    }
+
+    @media (max-width: 600px){
+        .cuadroInformacion {
+            border-top: 5px solid #d9b4be;
+            padding: 40px;
+            background-color: #8c2641;
+            width: 90%;
+            margin: auto;
+            }
+        
+        }

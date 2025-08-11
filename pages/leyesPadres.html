@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <title>Leyes de Equidad Laboral en Costa Rica</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Leyes que respaldan la educación sexual integral en Costa Rica.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name=author content="Themefisher">
+    <meta name=generator content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" href="../static/images/favicon.ico">
+
+    <link rel="stylesheet" href="../static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="../static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="../static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="../static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="../static/plugins/colorbox/colorbox.css">
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px;
+            /* Ajustar el ancho del contenedor para una sensación más espaciosa */
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            /* Asegura que el contenido del header se alinee con el container principal */
+            margin: 0 auto;
+        }
+
+        /* Elimina los estilos del logo-area y main-hd para usar la nueva estructura del header */
+        .header-one .main-hd,
+        .header-one .logo-area,
+        .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-img {
+            /* Estilo para tu logo de imagen */
+            height: 40px;
+            /* Ajusta la altura de tu logo */
+            width: auto;
+        }
+
+        .header-logo-text {
+            /* Si decides usar un logo de texto */
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation {
+            /* Asegura que esta sección no tenga fondo rojo si el header es blanco */
+            background-color: transparent !important;
+        }
+
+        .site-navigation .container {
+            padding: 0;
+            /* Elimina padding extra si existe */
+        }
+
+        .navbar {
+            background-color: transparent !important;
+            /* Asegura que la navbar no tenga fondo oscuro */
+            padding: 0;
+            /* Elimina padding extra */
+        }
+
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row;
+            /* Asegura que los items estén en fila */
+            margin: 0;
+            /* Elimina márgenes por defecto */
+        }
+
+        .navbar-nav .nav-item {
+            padding: 0;
+            /* Resetea padding */
+        }
+
+        .navbar-nav .nav-link {
+            /* Estilo para los links de la navbar */
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            /* No uppercase como en la otra plantilla */
+            padding: 5px 15px !important;
+            /* Ajusta el padding */
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            /* Iconos de acción en azul claro */
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* No se incluyen botones de login/registro en este header de index de candidato */
+
+
+        /* --- Hero Banner (similar al de la landing page) --- */
+        .laws-hero-banner {
+            background-color: var(--beige);
+            /* Fondo beige como en la landing page */
+            padding: 80px 0;
+            color: var(--rojo-oscuro);
+            /* Texto en rojo oscuro */
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.05);
+            /* Sombra sutil en la parte inferior */
+        }
+
+        .laws-hero-banner h1 {
+            font-size: 48px;
+            /* Tamaño de título grande */
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--rojo-brillante);
+            /* Título principal en rojo brillante */
+        }
+
+        .laws-hero-banner p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: var(--azul-oscuro);
+            /* Párrafo en azul oscuro */
+        }
+
+        .btn-ver-leyes {
+            margin-top: 20px;
+            display: inline-block;
+            background-color: var(--rojo-brillante);
+            /* Botón en rojo brillante */
+            color: var(--blanco);
+            padding: 15px 30px;
+            border-radius: 30px;
+            /* Bordes más redondeados */
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-ver-leyes:hover {
+            background-color: var(--rojo-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* --- Leyes Content Section --- */
+        .laws-content-section {
+            background-color: var(--blanco);
+            /* Fondo blanco para las leyes */
+            padding: 60px 0;
+        }
+
+        .laws-content-section h2 {
+            text-align: center;
+            color: var(--azul-oscuro);
+            /* Título de sección en azul oscuro */
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .laws-content-section .subtitle-intro {
+            text-align: center;
+            color: var(--rojo-brillante);
+            /* Subtítulo introductorio en rojo brillante */
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        .law-card {
+            background: var(--blanco);
+            border-left: 8px solid var(--rojo-brillante);
+            /* Borde lateral en rojo brillante */
+            border-radius: 12px;
+            padding: 28px;
+            /* Aumentado el padding */
+            height: 100%;
+            /* Asegura tarjetas de igual altura */
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            /* Sombra mejorada */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .law-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .law-card h4 {
+            color: var(--azul-oscuro);
+            /* Título de la ley en azul oscuro */
+            font-weight: 700;
+            font-size: 22px;
+            /* Títulos de ley más grandes */
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .law-card p {
+            color: var(--texto-general-claro);
+            /* Texto de la ley en gris más claro */
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* --- Footer --- */
+        .main-footer-landing {
+            /* Usa esta clase para el footer principal */
+            background-color: var(--rojo-oscuro);
+            /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 30px 0;
+            /* Padding ajustado */
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .main-footer-landing p {
+            margin-bottom: 0;
+            /* Eliminar margen si solo hay un párrafo */
+            font-size: 0.9rem;
+        }
+
+        /* Eliminar el back-to-top del footer si ya está gestionado por la clase .back-to-top global */
+        .copyright {
+            /* Si tienes un div.copyright por fuera, asegúrate de que no duplique estilos */
+            display: none;
+            /* Ocultar el viejo div copyright si molesta */
+        }
+
+        .back-to-top.position-fixed {
+            display: block !important;
+            /* Asegura que el botón de back-to-top se vea */
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+        }
+
+        .back-to-top .btn-primary {
+            /* Estilo para el botón Back to Top */
+            background-color: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+            color: var(--blanco);
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .back-to-top .btn-primary:hover {
+            background-color: var(--rojo-oscuro);
+            border-color: var(--rojo-oscuro);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav {
+                display: none;
+            }
+
+            .header-content {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .header-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .laws-hero-banner h1 {
+                font-size: 40px;
+            }
+
+            .laws-hero-banner p {
+                font-size: 18px;
+            }
+
+            .laws-content-section h2 {
+                font-size: 32px;
+            }
+
+            .laws-content-section .subtitle-intro {
+                font-size: 16px;
+            }
+
+            .law-card h4 {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .laws-hero-banner h1 {
+                font-size: 32px;
+            }
+
+            .laws-hero-banner p {
+                font-size: 16px;
+            }
+
+            .btn-ver-leyes {
+                font-size: 16px;
+                padding: 12px 25px;
+            }
+
+            .laws-content-section h2 {
+                font-size: 28px;
+            }
+
+            .law-card {
+                padding: 20px;
+            }
+
+            .law-card h4 {
+                font-size: 18px;
+            }
+
+            .law-card p {
+                font-size: 15px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="body-inner">
+
+        <header id="header" class="header-one">
+            <div class="container header-content">
+                               <a href="#" class="header-logo" style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                            data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false"
+                            aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="iropinionP()">opiniones</a></li>    
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                </nav>
+                <div class="header-actions">
+                </div>
+            </div>
+        </header>
+        <section class="laws-hero-banner">
+            <div class="container">
+                <h1>Educación Sexual con Base Legal</h1>
+                <p>Estas leyes garantizan el derecho de niños, niñas y jóvenes a una educación sexual integral,
+                    científica y basada en derechos humanos.</p>
+                <a href="#leyes-content" class="btn-ver-leyes">Ver leyes</a>
+            </div>
+        </section>
+
+        <section class="laws-content-section" id="leyes-content">
+            <div class="container">
+                <h2>Conocé tus derechos</h2>
+                <p class="subtitle-intro">Leyes que respaldan la educación sexual integral en Costa Rica.</p>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Ley Fundamental de Educación (N.º 2160)</h4>
+                            <p>Artículos 2 y 4: La educación debe ser integral e incluir el desarrollo físico, emocional
+                                y sexual con base científica.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Ley General de la Persona Joven (N.º 8261)</h4>
+                            <p>Reconoce el derecho a recibir educación sexual clara, científica y basada en derechos
+                                humanos (art. 27).</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Código de la Niñez y Adolescencia (N.º 7739)</h4>
+                            <p>Artículo 50: Derecho a una educación que fortalezca su personalidad, incluyendo salud
+                                sexual y conocimiento del cuerpo.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Política Nacional de Sexualidad</h4>
+                            <p>Marco oficial (no legal) que promueve educación sexual científica, inclusiva y sin
+                                discriminación.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Programas de Afectividad y Sexualidad del MEP</h4>
+                            <p>Aplicados desde 2013, reformulados en 2017. Incluyen consentimiento, ITS, diversidad,
+                                relaciones y más.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="law-card">
+                            <h4>Ley General de Salud (N.º 5395)</h4>
+                            <p>Establece que el Estado debe fomentar educación en salud, incluyendo la sexual y
+                                reproductiva.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <button class="btn btn-primary" title="Back to Top">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+
+         // **Funciones de navegación para la página de Padres**
+        function irInicioPadres() {
+            window.location.href = "/indexPadres?accesstoken=" + token; // Nuevo enlace para padres
+        }
+
+        function irRecursosPadres() {
+            window.location.href = "/recursosPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+         function irHerramientas() {
+            window.location.href = "/herramientasPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+        // Se eliminó la función irEmpleos() ya que no es relevante para la página de padres.
+
+        function irLeyesPadres() {
+            window.location.href = "/leyesPadres?accesstoken=" + token; // Nuevo enlace para leyes de padres
+        }
+
+        function irMVVPadres() {
+            window.location.href = "/MVVPadres?accesstoken=" + token; // Nuevo enlace para MVV de padres
+        }
+
+         function iropinionP() {
+            window.location.href = "/opinionP?accesstoken=" + token; 
+        }
+
+
+        // Asumo que cerrarSesion es relevante para esta página, si "Mi perfil" está en el navbar
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+
+
+    </script>
+</body>
+
+</html>

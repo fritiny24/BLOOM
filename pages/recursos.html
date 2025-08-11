@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Recursos de Educación Sexual</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Recursos sobre educación sexual para familias y estudiantes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name=author content="Themefisher">
+    <meta name=generator content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" href="../static/images/favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/solid.css">
+    <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+    <link rel="stylesheet" href="./static/css/style.css">
+
+    <style>
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; }
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right { display: none; }
+        .header-logo-img { height: 40px; width: auto; }
+        .site-navigation { background-color: transparent !important; }
+        .navbar { background-color: transparent !important; padding: 0; }
+        .navbar-expand-lg .navbar-nav { flex-direction: row; margin: 0; }
+        .navbar-nav .nav-item { padding: 0; }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link { color: var(--rojo-brillante) !important; }
+        #banner-area {
+            height: 350px;
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #banner-area::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+        .banner-text {
+            position: relative;
+            z-index: 1;
+            color: var(--blanco);
+            text-align: center;
+        }
+        .banner-text .banner-heading h1.banner-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--blanco);
+        }
+        #main-container.main-container {
+            background-color: var(--blanco);
+            padding: 60px 0;
+        }
+        .recurso-card {
+            border-radius: 12px;
+            border: 1px solid var(--gris-borde);
+            background-color: var(--blanco);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            padding: 25px;
+            transition: all 0.3s ease-in-out;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .recurso-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .recurso-icon {
+            font-size: 45px;
+            color: var(--rojo-brillante);
+            margin-bottom: 20px;
+        }
+        .recurso-contenido h4 {
+            color: var(--azul-oscuro);
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        .recurso-contenido p {
+            color: var(--texto-general-claro);
+            margin-bottom: 10px;
+            font-size: 1rem;
+            flex-grow: 1;
+        }
+        .recurso-contenido h5 {
+            color: var(--rojo-oscuro);
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .recurso-contenido .learn-more {
+            color: var(--azul-claro) !important;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 15px;
+        }
+        .recurso-contenido .learn-more:hover { color: var(--azul-oscuro) !important; }
+        .comments-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--gris-borde);
+            text-align: left;
+        }
+        .comment-form textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid var(--gris-borde);
+            border-radius: 8px;
+            min-height: 80px;
+            margin-bottom: 10px;
+        }
+        .comment-form .btn-primary {
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .comment-form .btn-primary:hover { background-color: var(--rojo-oscuro); }
+        .comments-list { margin-top: 25px; }
+        .comments-list ul { list-style: none; padding: 0; }
+        .comments-list li {
+            background-color: var(--gris-claro);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+        .comments-list li p { margin-bottom: 5px; }
+        .comments-list li p.comment-date { font-size: 0.8rem; color: var(--texto-general-claro); }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+        <header id="header" class="header-one">
+            <div class="container header-content">
+                              <a href="#" class="header-logo" style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li><a class="nav-item"><a class="nav-link"  href="#" onclick="irInicio()" class="active">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="irMVV1()" style="cursor: pointer;">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" onclick="irLeyes1()" style="cursor: pointer;">Leyes</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irOP1()" style="cursor: pointer;">opiniones</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irRecursos()" style="cursor: pointer;">Explora y comenta recursos</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <div id="banner-area" class="banner-area" style="background-image:url(./static/images/banner/banner4.jpg)">
+            <div class="banner-text">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="banner-heading">
+                                <h1 class="banner-title">Recursos</h1>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section id="main-container" class="main-container">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-12">
+                        <h2 class="section-sub-title">¡Recursos sobre educación sexual ya disponibles!</h2>
+                        <p class="subtitle-intro">Explora guías, artículos, videos y herramientas para crecer en conocimiento y diálogo.</p>
+                    </div>
+                </div>
+                <div class="row" id="container_rows">
+                    </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div id="comments-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./static/plugins/jQuery/jquery.min.js"></script>
+    <script src="./static/plugins/bootstrap/bootstrap.min.js" defer></script>
+    <script>
+        const token = localStorage.getItem('accesstoken');
+
+        function buildResourceCard(element) {
+            // Esta función construye la tarjeta de un recurso. Se mantiene como la tienes.
+            let fas = "fa-solid fa-book";
+            if (element.area_recurso === "tecnologia") { fas = "fa-solid fa-computer"; }
+            else if (element.area_recurso === "ciencia") { fas = "fa-solid fa-flask"; }
+
+            let certificacion = (element.certificacion) ? "sí" : "no";
+            
+            var newDiv = document.createElement("div");
+            newDiv.className = 'col-lg-4 col-md-6 mb-4';
+            newDiv.innerHTML = `
+                <div class='recurso-card'>
+                    <div class='recurso-icon'><i class='${fas}'></i></div>
+                    <div class='recurso-contenido'>
+                        <h4>${element.nombre_recurso}</h4>
+                        <p>${element.detalle_recurso}</p>
+                        <h5>Detalles importantes:</h5>
+                        <a class='learn-more' href='${element.link_recurso}' target='_blank'><i class='fa fa-caret-right'></i> Leer más</a>
+                        <a class='learn-more' href='javascript:void(0);' onclick='verComentarios(${element.id_recurso})'><i class='fa fa-comments'></i> Ver y comentar</a>
+                    </div>
+                </div>`;
+            return newDiv;
+        }
+
+        function cargarRecursos() {
+            const request = new XMLHttpRequest();
+            request.open("GET", "/traer_recursos");
+            request.setRequestHeader("Authorization", "Bearer " + token);
+            request.responseType = "json";
+            request.send();
+
+            request.onload = function () {
+                if (request.status >= 200 && request.status < 300) {
+                    const recursos = request.response;
+                    const container_rows = document.getElementById('container_rows');
+                    if (container_rows) {
+                        container_rows.innerHTML = '';
+                        recursos.forEach(element => {
+                            if (element.id_recurso) {
+                                var newCard = buildResourceCard(element);
+                                container_rows.appendChild(newCard);
+                            }
+                        });
+                    }
+                }
+            };
+        }
+
+        // --- ✅ FUNCIÓN CORREGIDA ---
+        function verComentarios(id_recurso) {
+            const commentsContainer = document.getElementById('comments-container');
+            commentsContainer.innerHTML = `
+                <div class="comments-section">
+                    <h5>¿Qué opinas de este recurso?</h5>
+                    <p>Cuéntanos si te fue útil, si te gustaría que tu papá o mamá lo vieran, o qué le agregarías para mejorarlo.</p>
+                    <form id="comment-form" class="comment-form">
+                        <textarea id="comment-text" placeholder="Escribe tu comentario aquí..."></textarea>
+                        <button type="button" class="btn btn-primary" onclick="comentar(${id_recurso})">Comentar</button>
+                    </form>
+                    <div class="comments-list">
+                        <h6>Comentarios de los estudiantes:</h6>
+                        <ul id="comments-list-ul"></ul>
+                    </div>
+                </div>`;
+
+            const requestComentarios = new XMLHttpRequest();
+            const requestURL = `/traer_comentarios_recurso?id_recurso_fk=${id_recurso}`;
+            requestComentarios.open("GET", requestURL);
+            requestComentarios.responseType = "json";
+            
+            // La línea que faltaba: enviar el token de autorización
+            requestComentarios.setRequestHeader("Authorization", "Bearer " + token);
+            requestComentarios.send();
+
+            requestComentarios.onload = function () {
+                const commentsUl = document.getElementById('comments-list-ul');
+                if (commentsUl) {
+                    commentsUl.innerHTML = '';
+                    if (requestComentarios.status >= 200 && requestComentarios.status < 300) {
+                        const json = requestComentarios.response;
+                        if(json && json.length > 0){
+                            json.forEach(element => {
+                                const fecha = new Date(element.fecha_comentario).toLocaleDateString('es-CR');
+                                const newLi = document.createElement("li");
+                                newLi.innerHTML = `<p class="comment-date">${fecha}</p><p>${element.contenido_comentario}</p>`;
+                                commentsUl.appendChild(newLi);
+                            });
+                        } else {
+                            commentsUl.innerHTML = `<li><p>No hay comentarios todavía. ¡Sé el primero en opinar!</p></li>`;
+                        }
+                    } else {
+                         commentsUl.innerHTML = `<li><p>No se pudieron cargar los comentarios.</p></li>`;
+                    }
+                }
+            };
+        }
+
+        function comentar(id_recurso) {
+            const requestComentar = new XMLHttpRequest();
+            const requestURL = "/publicarComentario"; 
+            const txt_value_element = document.getElementById('comment-text');
+            const txt_value = txt_value_element ? txt_value_element.value : '';
+
+            if (!token) {
+                Swal.fire("Error", "No se encontró el token de sesión. Por favor, inicia sesión de nuevo.", "error");
+                return;
+            }
+
+            if (txt_value.trim() === '') {
+                Swal.fire("¡Error!", "Tienes que dejar un comentario.", "warning");
+                return;
+            }
+
+            const datosParaEnviar = {
+                contenido_comentario: txt_value,
+                id_recurso_fk: id_recurso
+            };
+            
+            requestComentar.open("POST", requestURL);
+            requestComentar.setRequestHeader("Content-Type", "application/json;charset=UTF-8");
+            requestComentar.setRequestHeader("Authorization", "Bearer " + token);
+            requestComentar.send(JSON.stringify(datosParaEnviar));
+
+            requestComentar.onload = function () {
+                if (requestComentar.status === 201) {
+                    Swal.fire({
+                        title: "¡Comentario Publicado!",
+                        text: "Tu comentario ha sido añadido exitosamente.",
+                        icon: "success",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                    txt_value_element.value = '';
+                    verComentarios(id_recurso); // Recargamos los comentarios
+                } else {
+                    Swal.fire("Error", "Ocurrió un problema al publicar tu comentario.", "error");
+                }
+            };
+        }
+
+        // Funciones de navegación
+       
+        function irInicio() {
+            window.location.href = "/indexCandidata?accesstoken=" + token;
+        }
+
+        function irRecursos() {
+            window.location.href = "/recursos?accesstoken=" + token;
+        }
+
+        function irEmpleos() {
+            window.location.href = "/empleos?accesstoken=" + token;
+        }
+
+        function irLeyes1() {
+            window.location.href = "/leyes1?accesstoken=" + token;
+        }
+
+        function irMVV1() {
+            window.location.href = "/MVV1?accesstoken=" + token;
+        }
+
+        function irSolicitudes() {
+            window.location.href = "/solicitudes?accesstoken=" + token;
+        }
+
+        function irResultados() {
+            window.location.href = "/resultados?accesstoken=" + token;
+        }
+        function cerrarSesion() {
+            localStorage.removeItem('accesstoken');
+            window.location.href = '/login';
+        }
+
+        // Cargar los recursos cuando la página esté lista
+        document.addEventListener('DOMContentLoaded', cargarRecursos);
+    </script>
+</body>
+</html>

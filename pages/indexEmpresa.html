@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Administración de Recursos</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Gestión de recursos de educación sexual para empresas/administradores">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name=author content="Themefisher">
+    <meta name=generator content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" href="../static/images/favicon.ico">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/solid.css">
+    <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+    <link rel="stylesheet" href="./static/css/style.css">
+
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px;
+        }
+
+        /* --- Header (Top Bar) --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Elimina los estilos del logo-area y main-hd para usar la nueva estructura del header */
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-img { height: 40px; width: auto; }
+        .header-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation { background-color: transparent !important; }
+        .site-navigation .container { padding: 0; }
+        .navbar { background-color: transparent !important; padding: 0; }
+        .navbar-expand-lg .navbar-nav { flex-direction: row; margin: 0; }
+        .navbar-nav .nav-item { padding: 0; }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* --- Page Title Section (similar al hero de otras páginas) --- */
+        .page-title-section {
+            background-color: var(--beige); /* Fondo beige */
+            padding: 80px 0;
+            text-align: center;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.05); /* Sombra sutil */
+        }
+        .page-title-section .section-title { /* Título principal */
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            margin-bottom: 10px;
+        }
+        .page-title-section .into-sub-title { /* Subtítulo */
+            font-size: 1.5rem;
+            color: var(--azul-oscuro);
+            margin-bottom: 0;
+        }
+
+        /* --- Filter Buttons Section --- */
+        .filter-section {
+            background-color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--gris-borde);
+        }
+        .shuffle-btn-group {
+            display: flex; /* Usar flexbox para los botones */
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px; /* Espacio entre los botones */
+            margin-bottom: 0; /* Eliminar margen si existe */
+        }
+        .shuffle-btn-group label { /* Estilo para las etiquetas de los botones */
+            background-color: var(--gris-claro);
+            color: var(--azul-oscuro);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative; /* Para el input oculto */
+            display: inline-flex; /* Para alinear contenido */
+            align-items: center;
+            justify-content: center;
+        }
+        .shuffle-btn-group label:hover,
+        .shuffle-btn-group label.active {
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+        }
+        .shuffle-btn-group label input[type="radio"] { /* Ocultar el radio button nativo */
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .shuffle-btn-group label a { /* Estilo para los enlaces dentro de las etiquetas */
+            color: inherit; /* Hereda el color del padre (label) */
+            text-decoration: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* --- Content Sections (Puestos y Recursos) --- */
+        .content-listing-section { /* Contenedor general para las secciones de listado */
+            background-color: var(--gris-claro); /* Fondo sutil para las secciones de contenido */
+            padding: 60px 0;
+        }
+        .content-listing-section .into-sub-title { /* Título de subsección (ej. "Todas tus vacantes") */
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        /* Mensajes de "No hay contenido" */
+        .no-content-message {
+            background-color: var(--blanco);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: var(--texto-general-claro);
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap; /* Permitir que el texto y el icono se envuelvan */
+            margin-top: 20px;
+            border: 1px solid var(--gris-borde);
+        }
+        .no-content-message i {
+            font-size: 2.5rem;
+            color: var(--rojo-oscuro);
+            margin-bottom: 10px; /* Espacio si el icono está encima del texto */
+        }
+        .no-content-message p {
+            margin-bottom: 0;
+        }
+        .no-content-message a {
+            color: var(--rojo-brillante);
+            font-weight: 600;
+            text-decoration: underline;
+            transition: color 0.2s ease;
+        }
+        .no-content-message a:hover {
+            color: var(--rojo-oscuro);
+        }
+
+        /* Estilos para las tarjetas de recursos (ts-service-box-bg) */
+        .ts-service-box-bg {
+            background: var(--blanco);
+            color: var(--texto-general-oscuro);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%; /* Asegura tarjetas de igual altura */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        .ts-service-box-bg:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .ts-service-box-bg .ts-service-icon.icon-round {
+            background-color: var(--beige); /* Fondo del círculo del icono */
+            border-radius: 50%;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: inline-flex; /* Para centrar contenido */
+            justify-content: center;
+            align-items: center;
+            width: 70px; /* Tamaño del círculo */
+            height: 70px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .ts-service-box-bg .ts-service-icon.icon-round i {
+            font-size: 32px;
+            color: var(--rojo-brillante); /* Color del icono */
+        }
+        .ts-service-box-bg .ts-service-box-content h4 {
+            color: var(--azul-oscuro); /* Título de la tarjeta */
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .ts-service-box-bg .ts-service-box-content p {
+            color: var(--texto-general-claro); /* Texto de descripción */
+            font-size: 1rem;
+            margin-bottom: 20px;
+            flex-grow: 1; /* Permite que la descripción empuje los botones hacia abajo */
+        }
+        .ts-service-box-bg .ts-service-box-content .btn {
+            background-color: var(--azul-claro);
+            color: var(--blanco);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin: 5px; /* Espacio entre botones */
+            transition: background-color 0.2s ease;
+            border: none;
+        }
+        .ts-service-box-bg .ts-service-box-content .btn:hover {
+            background-color: var(--azul-oscuro);
+        }
+        /* Botón de eliminar específico */
+        .ts-service-box-bg .ts-service-box-content .btn-eliminar {
+            background-color: var(--rojo-brillante);
+        }
+        .ts-service-box-bg .ts-service-box-content .btn-eliminar:hover {
+            background-color: var(--rojo-oscuro);
+        }
+
+
+        /* --- Footer (misma estética que las otras páginas) --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro); /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 50px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        /* Back to Top button, si lo tienes */
+        .back-to-top.position-fixed {
+            display: block !important;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+        }
+        .back-to-top .btn-primary {
+            background-color: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+            color: var(--blanco);
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .back-to-top .btn-primary:hover {
+            background-color: var(--rojo-oscuro);
+            border-color: var(--rojo-oscuro);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav { display: none; }
+            .header-content { justify-content: center; flex-wrap: wrap; }
+            .header-actions { margin-top: 10px; width: 100%; justify-content: center; }
+            .page-title-section { padding: 60px 0; }
+            .page-title-section .section-title { font-size: 2.5rem; }
+            .page-title-section .into-sub-title { font-size: 1.2rem; }
+            .filter-section { padding: 20px 0; }
+            .shuffle-btn-group { gap: 10px; }
+            .shuffle-btn-group label { padding: 8px 20px; font-size: 0.9rem; }
+            .content-listing-section .into-sub-title { font-size: 1.5rem; }
+            .ts-service-box-bg { padding: 25px; }
+            .ts-service-box-bg .ts-service-icon.icon-round { width: 60px; height: 60px; }
+            .ts-service-box-bg .ts-service-icon.icon-round i { font-size: 28px; }
+            .ts-service-box-bg .ts-service-box-content h4 { font-size: 1.2rem; }
+            .ts-service-box-bg .ts-service-box-content p { font-size: 0.9rem; }
+        }
+
+        @media (max-width: 576px) {
+            .page-title-section { padding: 40px 0; }
+            .page-title-section .section-title { font-size: 2rem; }
+            .page-title-section .into-sub-title { font-size: 1rem; }
+            .shuffle-btn-group label { padding: 6px 15px; font-size: 0.85rem; }
+            .content-listing-section { padding: 40px 0; }
+            .content-listing-section .into-sub-title { font-size: 1.2rem; }
+            .no-content-message { padding: 20px; font-size: 1rem; flex-direction: column; }
+            .no-content-message i { margin-bottom: 0; margin-right: 0; }
+            .ts-service-box-bg { padding: 20px; }
+            .ts-service-box-bg .ts-service-box-content h4 { font-size: 1rem; }
+            .ts-service-box-bg .ts-service-box-content p { font-size: 0.85rem; }
+            .ts-service-box-bg .ts-service-box-content .btn { padding: 6px 12px; font-size: 0.8rem; }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="body-inner">
+
+        <header id="header" class="header-one">
+            <div class="container header-content">
+                <a href="#" class="header-logo" style="font-family:'belganAesthetic'; font-size: 28px; font-weight: 800; color: var(--rojo-brillante); text-decoration: none;">BLOOM</a>
+                
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        
+                        <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicio()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVV2()">Mision, Vision y Valores</a></li>
+                                        <li><a style="cursor: pointer;" onclick="irLeyes2()">Leyes </a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irIngresaRecurso()">Agregar recursos</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                </div>
+            </div>
+        </header>
+
+        <section class="page-title-section">
+            <div class="container">
+                <h2 class="section-title">Administra y edita</h2>
+                <h3 class="into-sub-title">Tus recursos</h3>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="container">
+                <div class="shuffle-btn-group">
+                    <label class="active" for="all-filter">
+                        <input type="radio" name="shuffle-filter" id="all-filter" value="all" checked="checked">
+                        <a href="#" onclick="showSection('all-filter')" style="cursor: pointer;">Recursos subidos</a>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-listing-section">
+            <div class="container">
+                <div id="recursos-section" class="content-section">
+                    <h3 class="into-sub-title">Tus recursos subidos</h3>
+                    <div id="textoRecursos" class="col-12"></div>
+                    <div class="row" id="recursos_subidos"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <button class="btn btn-primary" title="Back to Top">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+        var id_empresa = localStorage.getItem('id');
+
+        // Request para traer recursos
+        var requestRecursos = new XMLHttpRequest();
+        requestRecursos.open("GET", "/traer_recurso_empresa?id_empresa=" + id_empresa);
+        requestRecursos.responseType = "json";
+        requestRecursos.send();
+
+        // --- Lógica de Manejo de Recursos ---
+        requestRecursos.onload = function () {
+            var recursos = requestRecursos.response;
+            var camposRecursos = document.getElementById('recursos_subidos');
+            var textoRecursosDiv = document.getElementById('textoRecursos');
+
+            camposRecursos.innerHTML = ''; // Limpiar antes de añadir
+
+            if (recursos && recursos.length > 0) {
+                recursos.forEach(element => {
+                    var fas = "";
+                    // Mapeo de iconos para recursos
+                    if(element.area_recurso === "tecnologia"){ fas = "fa-solid fa-computer"; }
+                    else if(element.area_recurso === "ciencia"){ fas = "fa-solid fa-flask"; }
+                    else if(element.area_recurso === "administracion"){ fas = "fa-solid fa-building"; }
+                    else if(element.area_recurso === "servicios"){ fas = "fa-solid fa-bell-concierge"; }
+                    else if(element.area_recurso === "artes"){ fas = "fa-solid fa-paintbrush"; }
+                    else if(element.area_recurso === "economia"){ fas = "fa-solid fa-money-bill-trend-up"; }
+                    else { fas = "fa-solid fa-book-open"; } // Icono por defecto para recursos
+
+                    var newDiv = document.createElement("div");
+                    newDiv.id = 'recurso-' + element.id;
+                    newDiv.className = 'col-md-4 mb-4'; // Columna con margen inferior
+                    newDiv.innerHTML = `
+                        <div class='ts-service-box-bg'>
+                            <span class='ts-service-icon icon-round'>
+                                <i class='${fas}'></i>
+                            </span>
+                            <div class='ts-service-box-content'>
+                                <h4>${element.nombre_recurso}</h4>
+                                <p>${element.detalle_recurso}</p>
+                                <a class="btn btn-eliminar" onclick="eliminarRecurso(${element.id})">Eliminar</a>
+                                </div>
+                        </div>
+                    `;
+                    camposRecursos.appendChild(newDiv);
+                });
+                textoRecursosDiv.innerHTML = ''; // Limpiar mensaje si hay contenido
+            } else {
+                textoRecursosDiv.innerHTML = `
+                    <div class="col-lg-12">
+                        <div class="no-content-message">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <p>Todavía no tienes ningún recurso subido en nuestra plataforma. 
+                                <a onclick="irIngresaRecurso()" style="cursor:pointer">Haz clic aquí</a> para agregar nuevos recursos.
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        // --- Lógica de Eliminar (refactorizada para usar SweetAlert2) ---
+        function eliminarRecurso(id_recurso) { // Nueva función para eliminar recursos
+            Swal.fire({
+                title: "¿Estás seguro?",
+                text: "¡Se borrará permanentemente este recurso!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#C1121F",
+                cancelButtonColor: "#780000",
+                confirmButtonText: "Sí, eliminar",
+                cancelButtonText: "Cancelar"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var requestDeleteRecurso = new XMLHttpRequest();
+                    var requestURLDelete = '/eliminar_recurso?id_recurso=' + id_recurso; // Asegúrate de que esta URL sea la correcta para eliminar recursos
+                    requestDeleteRecurso.open("DELETE", requestURLDelete);
+                    requestDeleteRecurso.responseType = "json";
+                    requestDeleteRecurso.send();
+
+                    requestDeleteRecurso.onload = function () {
+                        if (requestDeleteRecurso.status === 200 || requestDeleteRecurso.status === 201) {
+                            Swal.fire("¡Eliminado!", "El recurso ha sido eliminado.", "success")
+                            .then(() => {
+                                requestRecursos.send(); // Recargar la lista de recursos
+                            });
+                        } else {
+                            Swal.fire("¡Error!", "No se pudo eliminar el recurso.", "error");
+                        }
+                    };
+                    requestDeleteRecurso.onerror = function() {
+                        Swal.fire("Error de conexión", "No se pudo conectar con el servidor para eliminar el recurso.", "error");
+                    };
+                }
+            });
+        }
+
+        // --- Lógica para mostrar/ocultar secciones (filtrado) ---
+        // Como solo hay una sección, esta función es más simple
+        function showSection(filterId) {
+            document.querySelectorAll('.shuffle-btn-group label').forEach(label => {
+                label.classList.remove('active');
+            });
+            document.getElementById(filterId).classList.add('active');
+        }
+
+        // --- Tus funciones de navegación ---
+        function irInicio(){ window.location.href = "/indexEmpresa?accesstoken="+token; }
+        function irIngresaRecurso(){ window.location.href = "/ingresaRecurso?accesstoken="+token; }
+        function irIngresaPuesto(){ window.location.href = "/ingresaPuesto?accesstoken="+token; }
+        function irLeyes2(){ window.location.href = "/leyes2?accesstoken="+token; }
+        function irMVV2(){ window.location.href = "/MVV2?accesstoken="+token; } // Asumo que MVV2 es para Empresas/Admin
+        function irRecursos(){ window.location.href = "/recursos?accesstoken="+token; } // Esta es la página de recursos para estudiantes
+        function irEmpleos(){ window.location.href = "/empleos?accesstoken="+token; } // Esta es la página de empleos para estudiantes
+        function verCandidata(id_puesto){ window.location.href = "/mostrarSolicitud?accesstoken="+token+'&id_puesto='+id_puesto; }
+        
+        // Función cerrarSesion (añadida si no está en script.js o si se quiere usar la de Swal.fire)
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+
+        // Mostrar la sección de recursos por defecto al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('all-filter');
+        });
+    </script>
+</body>
+</html>

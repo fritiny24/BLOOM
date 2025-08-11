@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Recursos de Educación Sexual</title>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Recursos sobre educación sexual para familias y estudiantes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name=author content="Themefisher">
+    <meta name=generator content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" href="../static/images/favicon.ico">
+
+    <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome-free-6.6.0-web/css/solid.css"> <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+    <link rel="stylesheet" href="./static/css/style.css">
+
+    <style>
+        /* Define la paleta de colores de tu código original */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px;
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Elimina los estilos del logo-area y main-hd para usar la nueva estructura del header */
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-img { /* Estilo para tu logo de imagen */
+            height: 40px;
+            width: auto;
+        }
+        .header-logo-text { /* Si decides usar un logo de texto */
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation {
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0;
+        }
+        .navbar {
+            background-color: transparent !important;
+            padding: 0;
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row;
+            margin: 0;
+        }
+        .navbar-nav .nav-item {
+            padding: 0;
+        }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* --- Banner Area (Similar al Hero Section de la landing page) --- */
+        #banner-area {
+            height: 350px; /* Altura ajustada para un banner interno */
+            background-size: cover;
+            background-position: center center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #banner-area::before { /* Overlay para mejorar la legibilidad del texto */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Overlay oscuro */
+            z-index: 0;
+        }
+        .banner-text {
+            position: relative;
+            z-index: 1; /* Asegura que el texto esté sobre el overlay */
+            color: var(--blanco);
+            text-align: center;
+        }
+        .banner-text .banner-heading h1.banner-title {
+            font-size: 4rem; /* Título grande para el banner */
+            font-weight: 800;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--blanco);
+        }
+        .banner-text .breadcrumb { /* Si se añade un breadcrumb */
+            color: var(--blanco);
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+
+        /* --- Main Content Section --- */
+        #main-container.main-container {
+            background-color: var(--blanco);
+            padding: 60px 0;
+        }
+        #main-container .section-sub-title { /* Título de la sección de recursos */
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--azul-oscuro);
+            margin-bottom: 10px;
+        }
+        #main-container .text-center br { /* Eliminar los <br> si causan mucho espacio */
+            display: none;
+        }
+        #main-container .text-center p { /* Subtítulo de la sección de recursos */
+            font-size: 1.1rem;
+            color: var(--texto-general-claro);
+            margin-bottom: 40px;
+        }
+
+        /* --- Recurso Card --- */
+        .recurso-card {
+            border-radius: 12px; /* Ligeramente menos redondeado */
+            border: 1px solid var(--gris-borde); /* Borde sutil */
+            background-color: var(--blanco); /* Fondo blanco */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Sombra más pronunciada */
+            padding: 25px;
+            transition: all 0.3s ease-in-out;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centrar contenido horizontalmente */
+            text-align: center;
+        }
+
+        .recurso-card:hover {
+            transform: translateY(-7px); /* Elevación más suave */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .recurso-icon {
+            font-size: 45px; /* Icono más grande */
+            color: var(--rojo-brillante); /* Icono en rojo brillante */
+            padding: 0; /* Eliminar padding si el icono ya es grande */
+            margin-bottom: 20px; /* Más espacio abajo del icono */
+            display: block; /* Asegura que no tenga display inline-block o similar */
+        }
+
+        .recurso-contenido h4 {
+            color: var(--azul-oscuro); /* Título del recurso en azul oscuro */
+            font-weight: 800; /* Más negrita */
+            font-size: 1.4rem; /* Título del recurso más grande */
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .recurso-contenido p {
+            color: var(--texto-general-claro); /* Párrafo en gris más claro */
+            margin-bottom: 10px;
+            font-size: 1rem;
+            flex-grow: 1; /* Permite que el párrafo de descripción ocupe espacio */
+        }
+
+        .recurso-contenido h5 {
+            color: var(--rojo-oscuro); /* Título "Detalles importantes" en rojo oscuro */
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .recurso-contenido .learn-more {
+            color: var(--azul-claro) !important; /* Color del link en azul claro */
+            margin-bottom: 0 !important;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex; /* Para alinear el icono con el texto */
+            align-items: center;
+            gap: 5px; /* Espacio entre el icono y el texto */
+            margin-top: 15px; /* Espacio superior */
+        }
+        .recurso-contenido .learn-more:hover {
+            color: var(--azul-oscuro) !important; /* Color al hover en azul oscuro */
+        }
+
+        /* Ajuste para los "contenedorInfo" que vienen del JS */
+        #container_rows .contenedorInfo .card-body {
+            background-color: transparent !important; /* Asegurar que no tengan fondo blanco adicional */
+            box-shadow: none !important; /* Sin sombra */
+            padding: 5px 0 !important; /* Padding mínimo */
+            font-size: 0.95rem; /* Texto un poco más pequeño */
+            color: var(--texto-general-claro);
+            text-align: left; /* Alineación del texto de los detalles */
+            width: 100%; /* Ocupar el 100% de la columna */
+        }
+        #container_rows .contenedorInfo .card-body p {
+            margin-bottom: 0 !important;
+            line-height: 1.4;
+        }
+        #container_rows .contenedorInfo .card-body p strong, #container_rows .contenedorInfo .card-body p b {
+            color: var(--azul-oscuro); /* Negritas en azul oscuro */
+        }
+        #container_rows .contenedorInfo {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap; /* Permitir que se envuelvan */
+            justify-content: space-between; /* Espacio entre elementos */
+            gap: 5px 0; /* Espacio entre filas y columnas */
+        }
+        #container_rows .contenedorInfo > div { /* Estilo para los div.card-body dentro de contenedorInfo */
+            flex: 1 1 48%; /* Dos columnas en pantallas grandes */
+            box-sizing: border-box; /* Incluir padding/border en el tamaño */
+        }
+
+
+        /* --- Footer (misma estética que las otras páginas) --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro); /* Footer en rojo oscuro */
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        /* Back to Top button, si lo tienes */
+        .back-to-top.position-fixed {
+            display: block !important;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+        }
+        .back-to-top .btn-primary {
+            background-color: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+            color: var(--blanco);
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .back-to-top .btn-primary:hover {
+            background-color: var(--rojo-oscuro);
+            border-color: var(--rojo-oscuro);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 992px) {
+            .header-nav {
+                display: none;
+            }
+            .header-content {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .header-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: center;
+            }
+            #banner-area {
+                height: 250px;
+            }
+            .banner-text .banner-heading h1.banner-title {
+                font-size: 3rem;
+            }
+            #main-container .section-sub-title {
+                font-size: 1.8rem;
+            }
+            .law-card h4 {
+                font-size: 1.2rem;
+            }
+            #container_rows .contenedorInfo > div {
+                flex: 1 1 100%; /* Una columna en pantallas pequeñas */
+            }
+        }
+
+        @media (max-width: 576px) {
+            #banner-area {
+                height: 200px;
+            }
+            .banner-text .banner-heading h1.banner-title {
+                font-size: 2.5rem;
+            }
+            #main-container .section-sub-title {
+                font-size: 1.5rem;
+            }
+            .recurso-card {
+                padding: 20px;
+            }
+            .recurso-icon {
+                font-size: 40px;
+            }
+            .recurso-contenido h4 {
+                font-size: 1.2rem;
+            }
+            .recurso-contenido p {
+                font-size: 0.9rem;
+            }
+            .recurso-contenido h5 {
+                font-size: 1rem;
+            }
+            .recurso-contenido .learn-more {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+
+        <header id="header" class="header-one">
+            <div class="container header-content">
+                <a class="d-block" onclick="irInicio()">
+                    <img loading="lazy" src="../static/images/belabor_colorized.png" alt="LogoBelabor" class="header-logo-img">
+                </a>
+                
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        
+                        <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </nav>
+                </div>
+                <div class="header-actions">
+                    </div>
+            </div>
+        </header>
+        <div id="banner-area" class="banner-area" style="background-image:url(./static/images/banner/banner4.jpg)">
+            <div class="banner-text">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="banner-heading">
+                                <h1 class="banner-title">Recursos</h1>
+                            </div>
+                        </div></div></div></div></div><section id="main-container" class="main-container">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-12">
+                        <h2 class="section-sub-title">¡Recursos sobre educación sexual ya disponibles!</h2>
+                        <p class="subtitle-intro">Explora guías, artículos, videos y herramientas para crecer en conocimiento y diálogo.</p>
+                    </div>
+                </div>
+                <div class="row" id="container_rows">
+                    </div></div></section></div><footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top position-fixed" data-offset-top="10" data-spy="affix" id="back-to-top">
+        <button class="btn btn-primary" title="Back to Top">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+    <script src="./static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="./static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="./static/plugins/slick/slick.min.js"></script>
+    <script src="./static/plugins/slick/slick-animation.min.js"></script>
+    <script src="./static/plugins/colorbox/jquery.colorbox.js"></script>
+    <script defer="" src="./static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXLwU"></script>
+    <script defer="" src="./static/plugins/google-map/map.js"></script>
+    <script src="./static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+        var requestURL = "/traer_recursos";
+        var request = new XMLHttpRequest();
+        request.open("GET", requestURL);
+        request.responseType = "json";
+        request.send();
+
+        request.onload = function () {
+            var recursos = request.response; // Cambié 'vacantes' a 'recursos' para mayor claridad
+            var campos = document.getElementById('container_rows');
+
+            if (campos) { // Agrego una verificación para evitar errores si 'campos' es null
+                recursos.forEach(element => {
+                    var fas = "";
+                    // Mapeo de iconos a áreas, puedes expandir o ajustar
+                    if(element.area_recurso === "tecnologia"){ fas = "fa-solid fa-computer"; }
+                    else if(element.area_recurso === "ciencia"){ fas = "fa-solid fa-flask"; }
+                    else if(element.area_recurso === "administracion"){ fas = "fa-solid fa-building"; }
+                    else if(element.area_recurso === "servicios"){ fas = "fa-solid fa-bell-concierge"; }
+                    else if(element.area_recurso === "artes"){ fas = "fa-solid fa-paintbrush"; }
+                    else if(element.area_recurso === "economia"){ fas = "fa-solid fa-money-bill-trend-up"; }
+                    else { fas = "fa-solid fa-book"; } // Icono por defecto si no coincide
+
+                    var certificacion = (element.certificacion === "true") ? "sí" : "no";
+
+                    var duracion = '';
+                    // Tu lógica para formatear la duración
+                    if(element.semana !== '' && element.dia !== '' && element.hora !== '' && element.semana !== '1' && element.dia !== '1' && element.hora !== '1'){
+                        duracion = element.semana+" semanas, "+element.dia+" días y "+element.hora+" horas.";
+                    } else if(element.semana !== '' && element.dia !== '' && element.semana !== '1' && element.dia !== '1'){
+                        duracion = element.semana+" semanas y "+element.dia+" días.";
+                    } else if(element.semana !== '' && element.hora !== '' && element.semana !== '1' && element.hora !== '1'){
+                        duracion = element.semana+" semanas y "+element.hora+" horas.";
+                    } else if(element.dia !== '' && element.hora !== '' && element.dia !== '1' && element.hora !== '1'){
+                        duracion = element.dia+" días y "+element.hora+" horas.";
+                    } else if(element.semana !== '' && element.semana !== '1'){
+                        duracion = element.semana+" semanas.";
+                    } else if(element.dia !== '' && element.dia !== '1'){
+                        duracion = element.dia+" días.";
+                    } else if(element.hora !== '' && element.hora !== '1'){
+                        duracion = element.hora+" horas.";
+                    } else if(element.semana === '1' && element.dia === '1' && element.hora === '1'){
+                        duracion = element.semana+" semana, "+element.dia+" día y "+element.hora+" hora.";
+                    } else if(element.semana === '1' && element.dia === '1'){
+                        duracion = element.semana+" semana y "+element.dia+" día.";
+                    } else if(element.dia === '1' && element.hora === '1'){
+                        duracion = element.dia+" día y "+element.hora+" hora.";
+                    } else if(element.semana === '1' && element.hora === '1'){
+                        duracion = element.semana+" semana y "+element.hora+" hora.";
+                    } else if(element.semana === '1'){
+                        duracion = element.semana+" semana.";
+                    } else if(element.dia === '1'){
+                        duracion = element.dia+" día.";
+                    } else if(element.hora === '1'){
+                        duracion = element.hora+" hora.";
+                    }
+
+                    var newDiv = document.createElement("div");
+                    newDiv.id = 'sol-' + element.id;
+                    newDiv.className = 'col-lg-4 col-md-6 mb-4'; /* Añadí mb-4 para espaciado entre filas */
+                    newDiv.innerHTML = `
+                        <div class='recurso-card'>
+                            <div class='recurso-icon'>
+                                <i class='${fas}'></i>
+                            </div>
+                            <div class='recurso-contenido'>
+                                <h4>${element.nombre_recurso}</h4>
+                                <p>${element.detalle_recurso}</p>
+                                <h5>Detalles importantes:</h5>
+                                <p>Este recurso ${certificacion} ofrece certificación</p>
+                                <p>Posee una duración de ${duracion}</p>
+                                <p>Está orientado al área de ${element.area_recurso}</p>
+                                <a class='learn-more' href='${element.link_recurso}' target='_blank'>
+                                    <i class='fa fa-caret-right'></i> Leer más
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    campos.appendChild(newDiv);
+                });
+            }
+        };
+
+        // Tus funciones de navegación y cerrar sesión (manteniendo la lógica original)
+        // **Funciones de navegación para la página de Padres**
+        function irInicioPadres() {
+            window.location.href = "/indexPadres?accesstoken=" + token; // Nuevo enlace para padres
+        }
+
+        function irRecursosPadres() {
+            window.location.href = "/recursosPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+         function irHerramientas() {
+            window.location.href = "/herramientasPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+        // Se eliminó la función irEmpleos() ya que no es relevante para la página de padres.
+
+        function irLeyesPadres() {
+            window.location.href = "/leyesPadres?accesstoken=" + token; // Nuevo enlace para leyes de padres
+        }
+
+        function irMVVPadres() {
+            window.location.href = "/MVVPadres?accesstoken=" + token; // Nuevo enlace para MVV de padres
+        }
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

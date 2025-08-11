@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Misión, Visión y Valores - Construyamos Puentes</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Misión, Visión y Valores de Construyamos Puentes - Educación Sexual para Familias">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="author" content="Themefisher">
+    <meta name="generator" content="Themefisher Constra HTML Template v1.0">
+
+    <link rel="icon" type="image/png" href="../static/images/favicon.ico">
+    
+    <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="./static/plugins/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+    <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+    <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+    
+    <link rel="stylesheet" href="./static/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* Define la paleta de colores de Construyamos Puentes */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        /* Estilos base del body para la estética de Construyamos Puentes */
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco); /* Fondo principal blanco */
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Global Resets/Adjustments --- */
+        .container {
+            max-width: 1200px; /* Ajustar el ancho del contenedor para una sensación más espaciosa */
+        }
+
+        /* --- Header (Top Bar) - Replicando la estética de la landing page principal --- */
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content { /* Nueva clase para el contenido interno del header */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px; /* Asegura que el contenido del header se alinee con el container principal */
+            margin: 0 auto;
+        }
+        
+        .header-logo-img { /* Estilo para tu logo de imagen BeLabor */
+            height: 40px; /* Ajusta la altura de tu logo */
+            width: auto;
+            cursor: pointer;
+        }
+
+        .site-navigation { 
+            background-color: transparent !important;
+        }
+        .navbar {
+            background-color: transparent !important;
+            padding: 0;
+        }
+        .navbar-nav .nav-link { /* Estilo para los links de la navbar */
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+        .dropdown-menu {
+             border: 1px solid var(--gris-borde);
+             box-shadow: 0 5px 10px rgba(0,0,0,0.08);
+        }
+         .dropdown-menu > li > a {
+            color: var(--azul-oscuro) !important;
+         }
+        .dropdown-menu > li > a:hover {
+             background-color: var(--beige);
+             color: var(--rojo-brillante) !important;
+        }
+
+
+        /* --- MVV Section (misma estética que la otra página MVV) --- */
+        .mvv-section {
+            background-color: var(--beige);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .mvv-section .section-title-large {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--azul-oscuro);
+            margin-bottom: 15px;
+        }
+        .mvv-subtitle {
+            font-size: 18px;
+            color: var(--rojo-oscuro);
+            margin-bottom: 50px;
+        }
+
+        .mvv-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .mvv-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        .mvv-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .mvv-card.mision .mvv-icon { color: var(--rojo-brillante); }
+        .mvv-card.vision .mvv-icon { color: var(--azul-claro); }
+        .mvv-card.valores .mvv-icon { color: var(--rojo-oscuro); }
+
+        .mvv-card-title {
+            font-weight: 700;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .mvv-card.mision .mvv-card-title { color: var(--rojo-brillante); }
+        .mvv-card.vision .mvv-card-title { color: var(--azul-claro); }
+        .mvv-card.valores .mvv-card-title { color: var(--rojo-oscuro); }
+
+        .mvv-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 0;
+        }
+        .mvv-card ul li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: var(--texto-general-claro);
+            line-height: 1.5;
+        }
+        .mvv-card ul li::before {
+            content: "\f00c"; /* Icono de FontAwesome para check-circle */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 5px;
+            color: var(--azul-claro);
+            font-size: 0.9em;
+        }
+
+        /* --- Footer --- */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            padding: 40px 0;
+            text-align: center;
+        }
+        .main-footer-landing p {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        .main-footer-landing .social-links a {
+            color: var(--blanco);
+            margin: 0 10px;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+        .main-footer-landing .social-links a:hover {
+            color: var(--azul-claro);
+        }
+
+        /* --- Back to Top Button --- */
+        .back-to-top {
+            display: none; /* Se mostrará con JS */
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+        .back-to-top .btn-primary {
+            background-color: var(--rojo-brillante);
+            border-color: var(--rojo-brillante);
+            color: var(--blanco);
+            width: 45px;
+            height: 45px;
+            line-height: 1;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top .btn-primary:hover {
+            background-color: var(--rojo-oscuro);
+            border-color: var(--rojo-oscuro);
+            transform: translateY(-3px);
+        }
+
+        /* --- Responsive Adjustments --- */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--blanco);
+                padding: 15px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                border-top: 1px solid var(--gris-borde);
+            }
+            .navbar-nav {
+                width: 100%;
+                text-align: center;
+            }
+             .navbar-nav .nav-item {
+                margin-bottom: 10px;
+            }
+        }
+        @media (max-width: 768px) {
+            .mvv-section .section-title-large { font-size: 32px; }
+            .mvv-subtitle { font-size: 16px; }
+        }
+        @media (max-width: 576px) {
+            .mvv-section .section-title-large { font-size: 28px; }
+            .mvv-card { padding: 25px; }
+            .mvv-icon { font-size: 40px; }
+            .mvv-card-title { font-size: 20px; }
+            .mvv-card ul li { font-size: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="body-inner">
+
+    <header class="header-one" id="header">
+        <div class="container header-content">
+            <a class="d-block" onclick="irInicio()">
+                <img loading="lazy" src="../static/images/belabor_colorized.png" alt="LogoBeLabor" class="header-logo-img">
+            </a>
+            
+            <nav class="navbar navbar-expand-lg p-0">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                 <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="mvv-section">
+        <div class="container text-center">
+            <h2 class="section-title-large">Nuestra Misión, Visión y Valores</h2>
+            <p class="mvv-subtitle">Un espacio seguro para crecer juntos como familia</p>
+
+            <div class="row mt-5 justify-content-center">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mvv-card mision">
+                        <div class="mvv-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="mvv-card-title">Misión</h3>
+                        <ul>
+                            <li>Brindar un espacio digital que fomente la comunicación abierta sobre sexualidad en las familias.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mvv-card vision">
+                        <div class="mvv-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="mvv-card-title">Visión</h3>
+                        <ul>
+                            <li>Ser una plataforma nacional de referencia en educación sexual familiar basada en el respeto y ciencia.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="mvv-card valores">
+                        <div class="mvv-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="mvv-card-title">Valores</h3>
+                        <ul>
+                            <li>Empatía, comunicación, confianza, respeto e inclusión son pilares fundamentales en nuestro proyecto.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>&copy; 2024 Construyamos Puentes. Todos los derechos reservados.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="back-to-top">
+        <button class="btn btn-primary" title="Volver arriba">
+            <i class="fa fa-angle-double-up"></i>
+        </button>
+    </div>
+
+</div><script src="./static/plugins/jQuery/jquery.min.js"></script>
+<script src="./static/plugins/bootstrap/bootstrap.min.js" defer></script>
+<script src="./static/plugins/slick/slick.min.js"></script>
+<script src="./static/plugins/shuffle/shuffle.min.js" defer></script>
+<script src="./static/js/script.js"></script>
+
+<script>
+    var token = localStorage.getItem('accesstoken');
+
+    // --- Funciones de Navegación ---
+    // Nota: Estas funciones redirigen a las rutas de la aplicación BeLabor.
+    // Si necesitas que los enlaces vayan a páginas de "Construyamos Puentes",
+    // deberás cambiar las rutas aquí.
+    
+       // **Funciones de navegación para la página de Padres**
+        function irInicioPadres() {
+            window.location.href = "/indexPadres?accesstoken=" + token; // Nuevo enlace para padres
+        }
+
+        function irRecursosPadres() {
+            window.location.href = "/recursosPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+         function irHerramientas() {
+            window.location.href = "/herramientasPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+        // Se eliminó la función irEmpleos() ya que no es relevante para la página de padres.
+
+        function irLeyesPadres() {
+            window.location.href = "/leyesPadres?accesstoken=" + token; // Nuevo enlace para leyes de padres
+        }
+
+        function irMVVPadres() {
+            window.location.href = "/MVVPadres?accesstoken=" + token; // Nuevo enlace para MVV de padres
+        }
+
+    function cerrarSesion() {
+        Swal.fire({
+            title: '¿Estás seguro?',
+            text: "¿Deseas cerrar la sesión?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#C1121F', // Rojo brillante
+            cancelButtonColor: '#003049', // Azul oscuro
+            confirmButtonText: 'Sí, cerrar sesión',
+            cancelButtonText: 'Cancelar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                localStorage.removeItem('accesstoken');
+                localStorage.removeItem('id');
+                window.location.href = '/login';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

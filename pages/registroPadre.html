@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registro Padres - Construyamos Puentes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        /* CSS de tu formulario, se mantiene igual */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-fondo: #F5F7FA;
+            --gris-borde-claro: #E0E0E0;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            background-color: var(--gris-fondo);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+            box-sizing: border-box;
+            color: var(--texto-general-oscuro);
+        }
+
+        .card-container {
+            background: var(--blanco);
+            display: flex;
+            border-radius: 20px;
+            max-width: 1000px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            background-color: var(--beige);
+            flex: 1;
+            min-height: 500px;
+            color: var(--rojo-brillante);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-image::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(193, 18, 31, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .card-image::after {
+            content: '';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background-color: rgba(102, 155, 188, 0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .card-image h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: var(--rojo-oscuro);
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-image p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: var(--azul-oscuro);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-image .bi {
+            font-size: 90px !important;
+            color: var(--rojo-brillante) !important;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-section {
+            flex: 1.5;
+            padding: 40px;
+            background-color: var(--blanco);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-section h3 {
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--rojo-brillante);
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid var(--gris-borde-claro);
+            font-size: 1rem;
+            padding: 12px 15px;
+            transition: all 0.2s ease-in-out;
+            background-color: var(--gris-claro);
+            color: var(--texto-general-oscuro);
+        }
+        .form-control::placeholder {
+            color: var(--texto-general-claro);
+            opacity: 0.7;
+        }
+        .form-control:focus {
+            border-color: var(--rojo-brillante);
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.2);
+            background-color: var(--blanco);
+            outline: none;
+        }
+
+        .btn-custom {
+            background-color: var(--rojo-brillante);
+            color: var(--blanco);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-weight: 600;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .btn-custom:hover {
+            background-color: var(--rojo-oscuro);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* Estilos SweetAlert2 para que coincidan con la paleta */
+        .swal2-popup .swal2-title {
+            color: var(--azul-oscuro) !important;
+        }
+        .swal2-popup .swal2-warning {
+            border-color: var(--rojo-brillante) !important;
+        }
+        .swal2-popup .swal2-warning-icon {
+            color: var(--rojo-brillante) !important;
+        }
+        .swal2-popup .swal2-confirm {
+            background-color: var(--rojo-brillante) !important;
+            color: var(--blanco) !important;
+        }
+        .swal2-popup .swal2-confirm:focus {
+            box-shadow: 0 0 0 3px rgba(193, 18, 31, 0.4) !important;
+        }
+        .swal2-popup .swal2-success .swal2-success-ring {
+            border-color: var(--azul-claro) !important;
+        }
+        .swal2-popup .swal2-success .swal2-success-line-tip,
+        .swal2-popup .swal2-success .swal2-success-line-long {
+            background-color: var(--azul-claro) !important;
+        }
+
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+                border-radius: 15px;
+                max-width: 450px;
+            }
+            .card-image {
+                display: none;
+            }
+            .form-section {
+                padding: 30px 25px;
+            }
+            .form-section h3 {
+                font-size: 1.5rem;
+                margin-bottom: 25px;
+            }
+            .form-control {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="card-container">
+    <div class="card-image">
+        <h2>BLOOM</h2>
+        <p>Un espacio seguro y confiable para la educación sexual familiar.</p>
+        <i class="bi bi-people-fill" style="font-size: 90px; color: var(--rojo-brillante);"></i>
+    </div>
+    <div class="form-section">
+        <h3>Regístrate como Padre</h3>
+        <form id="registroPadreForm">
+            <input class="form-control" type="text" id="nombre" name="nombre" placeholder="Nombre Completo" required>
+            <input class="form-control" type="email" name="correo" id="correo" placeholder="Correo electrónico" required>
+            <input class="form-control" type="password" name="clave" id="clave" placeholder="Contraseña" required>
+            <input class="form-control" type="password" name="confirmClave" id="confirmClave" placeholder="Confirmar Contraseña" required>
+            <input class="form-control" type="tel" name="telefono" id="telefono" placeholder="Número de Teléfono (opcional)">
+            <button type="button" class="btn btn-custom" onClick="registrarPadre()">Crear cuenta</button>
+        </form>
+    </div>
+</div>
+<script>
+    function registrarPadre() {
+        var formData = document.forms['registroPadreForm'];
+        
+        var nombre = formData.elements['nombre'].value.trim();
+        var correo = formData.elements['correo'].value.trim();
+        var clave = formData.elements['clave'].value.trim();
+        var confirmClave = formData.elements['confirmClave'].value.trim();
+        var telefono = formData.elements['telefono'].value.trim();
+
+        if (!nombre || !correo || !clave || !confirmClave) {
+            Swal.fire({
+                title: "Campos Vacíos",
+                text: "Por favor, llene todos los campos obligatorios (Nombre, Correo, Contraseña, Confirmar Contraseña).",
+                icon: "warning",
+                confirmButtonColor: "var(--rojo-brillante)"
+            });
+            return;
+        }
+
+        if (clave !== confirmClave) {
+            Swal.fire({
+                title: "Contraseñas no Coinciden",
+                text: "La contraseña y su confirmación no coinciden. Por favor, verifique.",
+                icon: "error",
+                confirmButtonColor: "var(--rojo-brillante)"
+            });
+            return;
+        }
+
+        var dataToSend = {
+            nombre: nombre,
+            correo: correo,
+            clave: clave,
+            telefono: telefono
+        };
+
+        var strData = "nombre=" + encodeURIComponent(dataToSend.nombre) +
+            "&correo=" + encodeURIComponent(dataToSend.correo) +
+            "&clave=" + encodeURIComponent(dataToSend.clave) +
+            "&telefono=" + encodeURIComponent(dataToSend.telefono);
+
+        var request = new XMLHttpRequest();
+        request.onload = function () {
+            if (request.status == 201) {
+                Swal.fire({
+                    title: "¡Registro Exitoso!",
+                    text: "Su cuenta de padre ha sido creada. Ahora puede iniciar sesión.",
+                    icon: "success",
+                    showConfirmButton: false,
+                    timer: 2000
+                }).then(() => {
+                    window.location.href = "/login";
+                });
+            } else if (request.status == 409) {
+                Swal.fire({
+                    title: "Error de Registro",
+                    text: "El correo electrónico ya está registrado. Por favor, use otro o inicie sesión.",
+                    icon: "error",
+                    confirmButtonColor: "var(--rojo-brillante)"
+                });
+            } else {
+                Swal.fire({
+                    title: "Error de Registro",
+                    text: "Su registro no se pudo completar. Por favor, intente de nuevo más tarde.",
+                    icon: "error",
+                    confirmButtonColor: "var(--rojo-brillante)"
+                });
+            }
+        };
+
+        request.onerror = function() {
+            Swal.fire({
+                title: "Error de Conexión",
+                text: "No se pudo conectar con el servidor. Verifique su conexión o intente más tarde.",
+                icon: "error",
+                confirmButtonColor: "var(--rojo-brillante)"
+            });
+        };
+        
+        request.open("POST", "/registroPadre");
+        request.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        request.responseType = "json";
+        request.send(strData);
+    }
+</script>
+</body>
+</html>

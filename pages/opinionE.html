@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Construyamos Puentes - Insights de la Comunidad</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Análisis de encuestas y opiniones de estudiantes y psicólogos sobre educación sexual." name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="../static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+
+    <style>
+        /* Mismo CSS base que ya tienes, solo se añadirán o modificarán los estilos para la nueva estructura de las secciones de contenido */
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .header-logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--rojo-brillante);
+            text-decoration: none;
+        }
+
+        .site-navigation {
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0;
+        }
+        .navbar {
+            background-color: transparent !important;
+            padding: 0;
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row;
+            margin: 0;
+        }
+        .navbar-nav .nav-item {
+            padding: 0;
+        }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        /* --- ESTILOS ESPECÍFICOS PARA LA PÁGINA DE RESULTADOS --- */
+        .page-header {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .section-results {
+            padding: 60px 0;
+            background-color: var(--gris-claro);
+        }
+
+        .section-results:nth-of-type(odd) {
+            background-color: var(--blanco);
+        }
+
+        .section-title-centered {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--rojo-oscuro);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .question-summary-block {
+            background-color: var(--blanco);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .question-summary-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .question-summary-block h4 {
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--beige);
+            padding-bottom: 10px;
+        }
+
+        .summary-text {
+            font-size: 1.1rem;
+            color: var(--texto-general-oscuro);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .highlight-quotes {
+            border-left: 4px solid var(--rojo-brillante);
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        .highlight-quotes p {
+            font-style: italic;
+            color: var(--texto-general-claro);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .highlight-quotes p:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-visual { /* Para simular los gráficos de forma más visual */
+            background-color: var(--azul-claro);
+            color: var(--blanco);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        /* Pie de página (Footer) */
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .header-nav { display: none; }
+            .header-content { justify-content: center; flex-wrap: wrap; }
+            .header-actions { margin-top: 10px; width: 100%; justify-content: center; }
+            .page-header h1 { font-size: 2.5rem; }
+            .page-header p { font-size: 1rem; }
+            .section-title-centered { font-size: 30px; }
+            .question-summary-block h4 { font-size: 1.4rem; }
+            .summary-text { font-size: 1rem; }
+            .highlight-quotes p { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 576px) {
+            .page-header { padding: 40px 0; }
+            .page-header h1 { font-size: 2rem; }
+            .page-header p { font-size: 0.9rem; }
+            .section-results { padding: 40px 0; }
+            .section-title-centered { font-size: 26px; margin-bottom: 30px; }
+            .question-summary-block { padding: 20px; margin-bottom: 25px; }
+            .question-summary-block h4 { font-size: 1.3rem; }
+            .summary-text { font-size: 0.9rem; }
+            .highlight-quotes p { font-size: 0.8rem; }
+            .chart-visual { padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+            <div class="container header-content">
+                <a class="header-logo-text" onclick="irInicio()"style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+                <nav class="site-navigation">
+                    <div class="navbar navbar-expand-lg navbar-dark p-0">
+                        <button aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation"
+                            class="navbar-toggler" data-target=".navbar-collapse" data-toggle="collapse" type="button">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li><a class="nav-item"><a class="nav-link"  href="#" onclick="irInicio()" class="active">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="irMVV1()" style="cursor: pointer;">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a class="nav-link" onclick="irLeyes1()" style="cursor: pointer;">Leyes</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irOP1()" style="cursor: pointer;">opiniones</a></li>
+                                <li class="nav-item"><a class="nav-link" onclick="irRecursos()" style="cursor: pointer;">Explora y comenta recursos</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+                <div class="header-actions">
+                    <button class="icon-btn" onclick="alerta()"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="container">
+                <h1>Insights de la Comunidad</h1>
+                <p>Descubre lo que estudiantes y profesionales piensan sobre la educación sexual.</p>
+            </div>
+        </div>
+
+        <section class="section-results">
+            <div class="container">
+                <h2 class="section-title-centered">Lo que Piensan Nuestros Estudiantes</h2>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Sientes que es fácil hablar de temas de sexualidad con tus papás?</h4>
+                            <p class="summary-text">La mayoría de los estudiantes perciben dificultades para conversar abiertamente sobre sexualidad con sus padres. Las razones principales incluyen que el tema es considerado tabú, la incomodidad de ambas partes, la falta de naturalidad para iniciar la conversación, y la falta de una buena comunicación general. Algunos mencionan no llevarse bien o que los padres tienen una "mente muy cerrada". Un estudiante destacó que sí es fácil porque su familia es "bastante abierta".</p>
+                            <div class="highlight-quotes">
+                                <p>"No porque muchas veces es un tema tabú."</p>
+                                <p>"No, di porque son mis tatas y es un tema de conversación que no se siente natural."</p>
+                                <p>"Si, pq es bastante abierta a esos temas."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Te gustaría que tus papás hablaran más abiertamente contigo sobre educación sexual?</h4>
+                            <p class="summary-text">Una gran mayoría de los estudiantes (78%) desearía que sus padres abordaran la educación sexual de forma más abierta y frecuente. Consideran que es importante y que sería beneficioso. Sin embargo, algunos prefieren no hacerlo por vergüenza o porque ya lo hacen.</p>
+                            <div class="chart-visual">Sí: 78% | No: 22%</div>
+                            <div class="highlight-quotes">
+                                <p>"Sí, siento que sería mejor."</p>
+                                <p>"Totalmente."</p>
+                                <p>"No, me daría pena."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué cosas crees que a veces hacen difícil que los papás hablen de sexualidad con sus hijos?</h4>
+                            <p class="summary-text">Los estudiantes identifican múltiples factores que complican el diálogo sobre sexualidad para los padres. Destacan el miedo a ser juzgados, la propia incomodidad de los padres, y la responsabilidad de "guiar" correctamente. Además, señalan el estigma social y cultural de considerar el tema un tabú, especialmente la sexualidad femenina. También mencionan la "pena", los "valores de antes", la percepción de que es un "tema complicado" y la ausencia de una "buena comunicación o vínculo fuerte" en casa.</p>
+                            <div class="highlight-quotes">
+                                <p>"Por miedo a ser juzgados."</p>
+                                <p>"La clasificación taboo q tiene el tema."</p>
+                                <p>"La pena, los valores de antes, y el hecho de que sea un tema tabú."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Tus papás te han dado alguna charla o consejo sobre sexualidad? ¿Cómo fue esa experiencia?</h4>
+                            <p class="summary-text">Las experiencias de los estudiantes varían, pero una porción significativa no ha tenido una charla formal. Entre los que sí, las descripciones van desde un "regaño" enfocado en no embarazarse, hasta una "experiencia esencial" de enseñanza temprana. Algunos recibieron consejos sobre el uso de protección o simplemente una prohibición vaga.</p>
+                            <div class="chart-visual">No: 22.2% | Regaño: 11.1% | Esencial: 11.1% | Otros: 55.6%</div>
+                            <div class="highlight-quotes">
+                                <p>"No fue como una charla como tal, más bien como un regaño diciéndome que no vaya a embarazarme tan joven..."</p>
+                                <p>"Sí, fue una experiencia esencial puesto a que me enseñaron una serie de cosas a una corta edad..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Prefieres aprender sobre educación sexual en el colegio, en tu casa, o en ambos lugares? ¿Por qué?</h4>
+                            <p class="summary-text">La gran mayoría (78%) de los estudiantes prefieren aprender sobre educación sexual en **ambos lugares** (colegio y casa). Argumentan que es importante educarse desde múltiples fuentes, obtener recomendaciones de profesores/profesionales y familia, y complementar el aprendizaje técnico del colegio con la comodidad y sentimiento del hogar. Uno menciona que sería con algún tipo de profesional en el colegio y otro prefiere el colegio por ser "menos incómodo con compañeros".</p>
+                            <div class="chart-visual">Ambos lugares: 78% | Solo colegio/profesional: 22%</div>
+                            <div class="highlight-quotes">
+                                <p>"En ambos lugares porque tengo tanto recomendaciones de profesores y profesionales y familia de confianza."</p>
+                                <p>"Ambos, pq en el hogar uno se siente más comodo y en el colegio es algo necesario por sí en el hogar no se hablan de esos temas."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué consejos le darías a los papás para que se sientan más cómodos hablando de sexualidad con sus hijos?</h4>
+                            <p class="summary-text">Los estudiantes enfatizan la importancia de la **confianza** y normalizar el tema. Sugieren que los padres "pierdan el tabú", "abandonen los estigmas y la vergüenza", y sean directos, entendiendo que la sexualidad es un pilar en la formación. Resaltan que hablar previene problemas como embarazos no planeados y que los hijos "tienen el derecho de aprender sobre estas cosas".</p>
+                            <div class="highlight-quotes">
+                                <p>"Que lo vean como algo normal y le den la confianza a sus hijos."</p>
+                                <p>"Pueden evitar muchas cosas con hacerlo, es algo muy incomodo, pero mas incomodo un embarazo no planeado."</p>
+                                <p>"Pierdan el tabú, ya estamos en una realidad diferente."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué tipo de información sobre sexualidad te gustaría recibir de tus papás?</h4>
+                            <p class="summary-text">Los estudiantes desean información práctica y relevante. Piden detalles sobre precauciones en relaciones, dónde conseguir condones, transmisión de enfermedades, hábitos de salud sexual, cómo tener sexo seguro, y el uso correcto del condón, además de la importancia del control médico regular.</p>
+                            <div class="highlight-quotes">
+                                <p>"Precauciones al tener relaciones."</p>
+                                <p>"El buen uso del condon, de como abrirlo... tambien el control medico..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Crees que tener más recursos o guías podría ayudar a que la conversación con tus papás sea más fácil?</h4>
+                            <p class="summary-text">La mayoría de los estudiantes (78%) cree firmemente que tener más recursos o guías sería de gran ayuda para facilitar las conversaciones con sus padres. Argumentan que los padres no son expertos y también necesitan apoyo, y que el material puede sustentar la charla. Se mencionan ideas como "una app o libro" para normalizar el tema.</p>
+                            <div class="chart-visual">Sí: 78% | No sabe: 22%</div>
+                            <div class="highlight-quotes">
+                                <p>"Sí, ya que con suficientes recursos la charla con mis padres puede ser sustentada en algún material."</p>
+                                <p>"Totalmente, más bien este tema se debería de normalizar por completo..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-results">
+            <div class="container">
+                <h2 class="section-title-centered">Aportes de Profesionales (Psicólogos)</h2>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Cuáles considera que son las principales barreras emocionales que enfrentan los padres al hablar de educación sexual con sus hijos?</h4>
+                            <p class="summary-text">Los psicólogos señalan que los padres a menudo creen que los hijos son "muy jóvenes para saber" o que ellos mismos "no saben nada" del tema. Destacan la **vergüenza y el miedo** como barreras importantes. Adicionalmente, mencionan la internalización de tabúes generacionales y religiosos, y el temor a que la información promueva la sexualidad precoz.</p>
+                            <div class="highlight-quotes">
+                                <p>"Piensan q ellos no saben nada respecto a esas cosas, o q es muy joven para saberlas."</p>
+                                <p>"Quizás la vergüenza y el miedo."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué tipo de carencias educativas observa en los padres respecto a la educación sexual?</h4>
+                            <p class="summary-text">Los profesionales observan una carencia casi total en la educación sexual de los padres. Indican que, en el mejor de los casos, los padres se limitan a decir a sus hijos "que se respeten y cuiden", sin explicar "qué tienen que respetar o cómo cuidarse". También notan la falta de comunicación directa sobre "cómo son las cosas" y los "riesgos que implica", así como el desconocimiento de un lenguaje adecuado y la adaptación del mensaje por edad, y desinformación sobre métodos anticonceptivos o ETS actualizadas.</p>
+                            <div class="highlight-quotes">
+                                <p>"Casi que todo, lo más que llegan a decir es q se respeten y cuiden, pero si no saben que tienen q respetar o como cuidarse como quieren q lo hagan??."</p>
+                                <p>"No hablar de forma directa de sobre como son las cosas, los riesgos que implica."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué factores culturales específicos podrían estar influyendo en la dificultad de los padres del Colegio Técnico Don Bosco para tratar temas de educación sexual?</h4>
+                            <p class="summary-text">Los psicólogos identifican que el tema sexual sigue siendo un **tabú cultural** y que los padres tienden a ignorar la realidad de que los estudiantes están experimentando sexualmente desde edades tempranas. La **religión** y el "morbo" asociado a la sexualidad por parte de "fanáticos" también son factores influyentes. Añaden que la presión social y un enfoque tradicional de la sexualidad (solo reproducción y matrimonio) son barreras.</p>
+                            <div class="highlight-quotes">
+                                <p>"Q todo lo sexual es tema tabú, quieren hacerse los locos sobre el hecho de que muchos estab teniendo relaciones..."</p>
+                                <p>"La religión, el morbo que ciertos fanáticos le meten a la idea de la sexualidad."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿De qué manera las percepciones o actitudes de los padres afectan la apertura del diálogo con sus hijos sobre este tema?</h4>
+                            <p class="summary-text">Las actitudes de los padres tienen un impacto directo en la apertura del diálogo. Los profesionales observan que si los padres consideran el tema un "pecado" o se "escandalizan", o si se muestran "extremadamente incómodos, nerviosos, irrespetados" al solo tocar el tema, cierran la posibilidad de conversación. Esta percepción de la sexualidad como algo "sucio" o "vergonzoso" se transmite a los hijos, y la creencia de que "ignorar el tema" los protege es contraproducente.</p>
+                            <div class="highlight-quotes">
+                                <p>"Que para ellos parece un pecado hablar de esos temas, se escandalizan..."</p>
+                                <p>"Cuando un padre se molesta, se pone EXTREMADAMENTE incomodo, nervioso, irrespetado con incluso tocar el tema."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué estrategias de comunicación recomienda para mejorar la conversación sobre educación sexual entre padres e hijos?</h4>
+                            <p class="summary-text">Los psicólogos recomiendan a los padres "realmente hablar al respecto, evacuar dudas y no pensar que son muy jóvenes para hablar". Sugieren dejar de lado "ideas tergiversadas de la cultura o religión" y "hablar directamente de todo lo que significa una vida sexual y explicar los diferentes riesgos". Además, aconsejan iniciar conversaciones de forma temprana y progresiva, aprovechar momentos cotidianos, y validar las emociones y preguntas de los hijos para crear un espacio seguro.</p>
+                            <div class="highlight-quotes">
+                                <p>"Realmente hablar al respecto, evacuar dudas y no pensar q son muy jóvenes para hablar o saber de esas cosas."</p>
+                                <p>"Dejar allá las ideas tergiversadas de la cultura o religión sobre el morbo sexual, hablar directamente de todo..."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué recursos pedagógicos considera más efectivos para apoyar a los padres en esta tarea?</h4>
+                            <p class="summary-text">Los profesionales sugieren que el "simple hecho de hablar con ellos y hacerlos entender es suficiente", pero también mencionan la utilidad de "alguna ayuda externa que los oriente en base a sus pensamientos". Otros recursos que consideran efectivos incluyen talleres interactivos, guías prácticas con escenarios y respuestas modelo, y el acceso a profesionales para consultas personalizadas.</p>
+                            <div class="highlight-quotes">
+                                <p>"En realidad, creo q el simple hecho de hablar con ellos y hacerlos entender es suficiente."</p>
+                                <p>"Alguna ayuda externa que los oriente en base a sus pensamientos."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Ha notado alguna evolución o cambio en las actitudes de los padres respecto a la educación sexual en el período 2023-2025?</h4>
+                            <p class="summary-text">La percepción general es que **no se ha notado una evolución significativa** en las actitudes de los padres en el período 2023-2025. Algunos padres prefieren "fingir que sus hijos no hacen nada" o "regañarlos y castigarlos en vez de enseñarles". A pesar de esto, se observa una lenta apertura, especialmente en padres más jóvenes, aunque la resistencia persiste en generaciones mayores.</p>
+                            <div class="highlight-quotes">
+                                <p>"No, conozco padres q prefieren fingir q sus hijos no hacen nada antes q hablar al respecto..."</p>
+                                <p>"No."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Cómo influye el miedo o desconocimiento en la forma en que los padres abordan el tema de la sexualidad con sus hijos?</h4>
+                            <p class="summary-text">El miedo es el factor más influyente, generando preocupación por la experimentación temprana de los hijos. El desconocimiento lleva a "muchos errores" y "creencias equivocadas" que se obtienen de fuentes poco fiables como "algunas páginas en internet". Esto crea un ambiente de silencio y secretismo, empujando a los hijos a buscar información en fuentes no confiables y llevando a respuestas evasivas o castigos en lugar de una educación constructiva.</p>
+                            <div class="highlight-quotes">
+                                <p>"El miedo es lo q más influye en ellos creo yo, el miedo de q ellos experimenten a tan corta edad..."</p>
+                                <p>"En muchos errores cometidos por parte de ellos. Creencias equivocadas que se ganan por otras bases de información no tan acertadas como lo son algunas paginas en internet."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+
+        var requestURL = "/traer_vacantes"; // Esta lógica de vacantes no se usa en esta página, pero se mantiene si es global.
+        var request = new XMLHttpRequest();
+        request.open("GET", requestURL);
+        request.responseType = "json";
+        request.send();
+
+        request.onload = function () {
+            var vacantes = request.response;
+            var campos = document.getElementById('espaciovacantes');
+            if (campos) {
+                vacantes.forEach(element => {
+                    var newDiv = document.createElement("div");
+                    newDiv.id = 'sol-' + element.id;
+                    newDiv.className = 'col-lg-4 col-md-6 shuffle-item';
+                    newDiv.innerHTML = '<div class="card-header p-0 bg-transparent" id="headingTwo">' +
+                        '<h2 class="mb-0">' +
+                        '<button class="btn btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#' + element.area + '" aria-expanded="false" aria-controls="' + element.area + '">' + element.nombre_puesto + '</button>' +
+                        '</h2>' +
+                        '</div>' +
+                        '<div id="' + element.area + '" class="collapse" aria-labelledby="headingTwo" data-parent="#our-values-accordion">' +
+                        '<div class="card-body">' +
+                        '' + element.descripcion +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Requisitos: </p><p>' + element.requisitos + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Recomendaciones: </p><p>' + element.recomendaciones + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Localidad: </p><p>' + element.localidad + '</p>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Función laboral: </p><p>' + element.funcion_laboral + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Jornada: </p><p>' + element.tipo_empleo + '</p>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div class="contenedorInfo">' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Antigüedad: </p><p>' + element.nivel + '</p>' +
+                        '</div>' +
+                        '<div class="card-body">' +
+                        '<p style="font-weight: 700">Área: </p><p>' + element.area + '</p>' +
+                        '</div>' +
+                        '</div>';
+                    campos.appendChild(newDiv);
+                });
+            }
+        };
+
+        function irInicio() {
+            window.location.href = "/indexCandidata?accesstoken=" + token;
+        }
+
+        function irRecursos() {
+            window.location.href = "/recursos?accesstoken=" + token;
+        }
+
+        function irEmpleos() {
+            window.location.href = "/empleos?accesstoken=" + token;
+        }
+
+        function irLeyes1() {
+            window.location.href = "/leyes1?accesstoken=" + token;
+        }
+
+        function irMVV1() {
+            window.location.href = "/MVV1?accesstoken=" + token;
+        }
+
+        function irSolicitudes() {
+            window.location.href = "/solicitudes?accesstoken=" + token;
+        }
+
+        function irResultados() {
+            window.location.href = "/resultados?accesstoken=" + token;
+        }
+
+        function alerta() {
+             Swal.fire({
+                title: 'Búsqueda no disponible',
+                text: 'La función de búsqueda estará disponible próximamente.',
+                icon: 'info',
+                confirmButtonColor: '#e2648a',
+                confirmButtonText: 'Entendido'
+            });
+        }
+
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

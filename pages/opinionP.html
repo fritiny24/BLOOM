@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Construyamos Puentes - Insights de la Comunidad</title>
+    <meta content="IE=edge" http-equiv="X-UA-Compatible" />
+    <meta content="Análisis de encuestas y opiniones de padres y psicólogos sobre educación sexual." name="description" />
+    <meta content="width=device-width, initial-scale=1.0, maximum-scale=5.0" name="viewport" />
+    <meta content="Themefisher" name="author" />
+    <meta content="Themefisher Constra HTML Template v1.0" name="generator" />
+    <link href="../static/images/favicon.ico" rel="icon" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="../static/plugins/bootstrap/bootstrap.min.css" rel="stylesheet" />
+    <link href="../static/plugins/fontawesome-free-6.6.0-web/css/all.min.css" rel="stylesheet" />
+    <link href="../static/plugins/animate-css/animate.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick.css" rel="stylesheet" />
+    <link href="../static/plugins/slick/slick-theme.css" rel="stylesheet" />
+    <link href="../static/plugins/colorbox/colorbox.css" rel="stylesheet" />
+    <link href="../static/css/style.css" rel="stylesheet" />
+
+    <style>
+        :root {
+            --rojo-oscuro: #780000;
+            --rojo-brillante: #C1121F;
+            --beige: #FDF0D5;
+            --azul-oscuro: #003049;
+            --azul-claro: #669BBC;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-borde: #EEEEEE;
+            --texto-general-oscuro: #333333;
+            --texto-general-claro: #555555;
+        }
+
+        body {
+            font-family: 'Lexend Deca', sans-serif;
+            color: var(--texto-general-oscuro);
+            background-color: var(--blanco);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+        }
+
+        .header-one {
+            background-color: var(--blanco) !important;
+            border-bottom: 1px solid var(--gris-borde);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-logo-img {
+            height: 50px; /* Ajusta la altura del logo según sea necesario */
+            width: auto;
+        }
+        .header-one .main-hd, .header-one .logo-area, .header-one .col-lg-6.header-right {
+            display: none;
+        }
+
+        .site-navigation {
+            background-color: transparent !important;
+        }
+        .site-navigation .container {
+            padding: 0;
+        }
+        .navbar {
+            background-color: transparent !important;
+            padding: 0;
+        }
+        .navbar-expand-lg .navbar-nav {
+            flex-direction: row;
+            margin: 0;
+        }
+        .navbar-nav .nav-item {
+            padding: 0;
+        }
+        .navbar-nav .nav-link {
+            color: var(--azul-oscuro) !important;
+            font-weight: 500 !important;
+            text-transform: capitalize !important;
+            padding: 5px 15px !important;
+        }
+        .navbar-nav .nav-link:hover, .navbar-nav .nav-item.active .nav-link {
+            color: var(--rojo-brillante) !important;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-actions .icon-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--azul-claro);
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .header-actions .icon-btn:hover {
+            color: var(--rojo-brillante);
+        }
+
+        .page-header {
+            background-color: var(--azul-oscuro);
+            color: var(--blanco);
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .section-results {
+            padding: 60px 0;
+            background-color: var(--gris-claro);
+        }
+
+        .section-results:nth-of-type(odd) {
+            background-color: var(--blanco);
+        }
+
+        .section-title-centered {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--rojo-oscuro);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .question-summary-block {
+            background-color: var(--blanco);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .question-summary-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .question-summary-block h4 {
+            color: var(--azul-oscuro);
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--beige);
+            padding-bottom: 10px;
+        }
+
+        .summary-text {
+            font-size: 1.1rem;
+            color: var(--texto-general-oscuro);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .highlight-quotes {
+            border-left: 4px solid var(--rojo-brillante);
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        .highlight-quotes p {
+            font-style: italic;
+            color: var(--texto-general-claro);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        .highlight-quotes p:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-visual {
+            background-color: var(--azul-claro);
+            color: var(--blanco);
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1rem;
+        }
+
+        .main-footer-landing {
+            background-color: var(--rojo-oscuro);
+            color: var(--blanco);
+            padding: 30px 0;
+            text-align: center;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+        .main-footer-landing p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 992px) {
+            .header-nav { display: none; }
+            .header-content { justify-content: center; flex-wrap: wrap; }
+            .header-actions { margin-top: 10px; width: 100%; justify-content: center; }
+            .page-header h1 { font-size: 2.5rem; }
+            .page-header p { font-size: 1rem; }
+            .section-title-centered { font-size: 30px; }
+            .question-summary-block h4 { font-size: 1.4rem; }
+            .summary-text { font-size: 1rem; }
+            .highlight-quotes p { font-size: 0.85rem; }
+        }
+
+        @media (max-width: 576px) {
+            .page-header { padding: 40px 0; }
+            .page-header h1 { font-size: 2rem; }
+            .page-header p { font-size: 0.9rem; }
+            .section-results { padding: 40px 0; }
+            .section-title-centered { font-size: 26px; margin-bottom: 30px; }
+            .question-summary-block { padding: 20px; margin-bottom: 25px; }
+            .question-summary-block h4 { font-size: 1.3rem; }
+            .summary-text { font-size: 0.9rem; }
+            .highlight-quotes p { font-size: 0.8rem; }
+            .chart-visual { padding: 10px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="body-inner">
+        <header class="header-one" id="header">
+              <div class="container header-content">
+                              <a href="#" class="header-logo" style="font-family:'belganAesthetic';" style="color: var(--rojo-brillante);">BLOOM</a>
+                  
+                  <nav class="site-navigation">
+                      <div class="navbar navbar-expand-lg navbar-dark p-0">
+                          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+                              <span class="navbar-toggler-icon"></span>
+                          </button>
+                          
+                          <div id="navbar-collapse" class="collapse navbar-collapse">
+                            <ul class="nav navbar-nav mr-auto">
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irInicioPadres()">Inicio</a></li>
+                                <li class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Objetivo</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a style="cursor: pointer;" onclick="irMVVPadres()">Mision, Vision y Valores</a></li>
+                                    </ul>
+                                </li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irLeyesPadres()">Leyes</a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="iropinionP()">opiniones</a></li>    
+                                <li class="nav-item active"><a style="cursor: pointer;" class="nav-link" onclick="irRecursosPadres()">Recursos </a></li>
+                                <li class="nav-item"><a style="cursor: pointer;" class="nav-link" onclick="irHerramientas()">Puente al Diálogo</a></li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" data-toggle="dropdown" href="#">Mi perfil</a>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li><a onclick="cerrarSesion()" style="cursor: pointer;">Cerrar sesión</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                  </nav>
+                  <div class="header-actions">
+                      </div>
+              </div>
+        </header>
+
+        <div class="page-header">
+            <div class="container">
+                <h1>Insights de la Comunidad</h1>
+                <p>Descubre lo que padres y profesionales piensan sobre la educación sexual.</p>
+            </div>
+        </div>
+
+        <section class="section-results">
+            <div class="container">
+                <h2 class="section-title-centered">La Perspectiva de los Padres de Familia</h2>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué tan cómodo se siente al hablar de sexualidad con sus hijos?</h4>
+                            <p class="summary-text">Las respuestas de los padres varían. Mientras algunos se sienten "Normal" , otros admiten sentirse "mal mal" o cohibidos. La experiencia previa de conversación es mixta, descrita como "un poco estresante" o "positiva" , y algunos admiten no haberlo hecho nunca.</p>
+                            <div class="highlight-quotes">
+                                <p>"me da mucha pena, mis papás nunca hablaron de eso conmigo" </p>
+                                <p>"Algunas veces se cohíbe" </p>
+                               <p>"Si, positiva se hablo sin ningún tipo de morbo." </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Cuáles son los principales obstáculos y temas más difíciles de abordar?</h4>
+                            <p class="summary-text">Los padres identifican que la vergüenza es un obstáculo principal, tanto para ellos como para sus hijos, quienes "a veces... les da pena". Un padre mencionó su propia crianza como una barrera: "mis papás nunca hablaron de eso conmigo" Los temas considerados más difíciles de tratar son las enfermedades de transmisión sexual, el abuso sexual y los detalles sobre cómo tener sexo de manera segura.</p>
+                            <div class="highlight-quotes">
+                                <p>"Verguenza, piensan que esos temas solo se habla con amigos." </p>
+                               <p>"Enfermedades de trasmisión sexual"</p>
+                                <p>"el sexo, y como tenerlo de manera segura" </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué tipo de apoyo o recursos podrían ayudarle a prepararse mejor?</h4>
+                            <p class="summary-text">Existe un claro deseo de obtener recursos de apoyo. Los padres sugieren la necesidad de "Lecturas dirigidas a padres", "Podcast, paginas de educación en niños" y "un libro o pagina informativa". La mayoría (66.7%) indica que le gustaría recibir orientación o talleres para abordar el tema.</p>
+                            <div class="chart-visual">Desea recibir orientación: 66.7% | No: 33.3%</div>
+                            <div class="highlight-quotes">
+                                <p>"Lecturas dirigidas a padres"</p>
+                                <p>"Podcast, paginas de educación en niños"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Cree que los jóvenes confían en sus padres y cuál debería ser el rol parental?</h4>
+                            <p class="summary-text">Hay un consenso entre los padres de que los jóvenes no confían en ellos para hablar de estos temas. La razón principal es que los jóvenes "piensan que los vana a juzgar" o por una diferencia de mentalidad generacional. A pesar de esto, la mayoría cree que es muy importante participar activamente, ya que son una "guía que solo va a pensar en el bien de los hijos" y es clave "aconsejar" en la adolescencia.</p>
+                            <div class="highlight-quotes">
+                                <p>"No, piensan que los vana a juzgar y además algunos padres tienen un pensamiento muy diferente a lo que se vive ahora"</p>
+                                <p>"Si porque es una guía que solo va a pensar en el bien de los hijos"</p>
+                                <p>"no, pero podriamos ser mas abiertos sobre el tema"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section-results">
+            <div class="container">
+                <h2 class="section-title-centered">Aportes de Profesionales (Psicólogos)</h2>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Cuáles considera que son las principales barreras emocionales que enfrentan los padres al hablar de educación sexual con sus hijos?</h4>
+                            <p class="summary-text">Los psicólogos señalan que los padres a menudo creen que sus hijos son "muy joven para saberlas" o que ellos mismos no saben nada del tema. Destacan la "vergüenza y el miedo" como barreras importantes. Adicionalmente, mencionan la internalización de tabúes generacionales y religiosos, y el temor a que la información promueva la sexualidad precoz.</p>
+                            <div class="highlight-quotes">
+                                <p>"piensan q ellos no saben nada respecto a esas cosas, o q es muy joven para saberlas"</p>
+                                <p>"Quizás la vergüenza y el miedo"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué tipo de carencias educativas observa en los padres respecto a la educación sexual?</h4>
+                            <p class="summary-text">Los profesionales observan una carencia en "casi que todo". Indican que, en el mejor de los casos, los padres se limitan a decir a sus hijos "q se respeten y cuiden", sin explicar "que tienen q respetar o como cuidarse". También notan la falta de comunicación directa sobre "como son las cosas" y los "riesgos que implica", así como el desconocimiento de un lenguaje adecuado y la adaptación del mensaje por edad.</p>
+                            <div class="highlight-quotes">
+                                <p>"casi que todo, lo más que llegan a decir es q se respeten y cuiden, pero si no saben que tienen q respetar o como cuidarse como quieren q lo hagan??"</p>
+                                <p>"No hablar de forma directa de sobre como son las cosas, los riesgos que implica"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿Qué factores culturales específicos podrían estar influyendo en la dificultad de los padres para tratar temas de educación sexual?</h4>
+                            <p class="summary-text">Los psicólogos identifican que lo sexual sigue siendo un "tema tabú" y que los padres tienden a ignorar la realidad de que los estudiantes están experimentando sexualmente. "La religión" y el "morbo que ciertos fanáticos le meten a la idea de la sexualidad" también son factores influyentes.</p>
+                            <div class="highlight-quotes">
+                                <p>"q todo lo sexual es tema tabú, quieren hacerse los locos sobre el hecho de que muchos estab teniendo relaciones..."</p>
+                                <p>"La religión, el morbo que ciertos fanáticos le meten a la idea de la sexualidad"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="question-summary-block">
+                            <h4>¿De qué manera las percepciones o actitudes de los padres afectan la apertura del diálogo con sus hijos sobre este tema?</h4>
+                            <p class="summary-text">Las actitudes de los padres tienen un impacto directo. Los profesionales observan que si los padres consideran el tema un "pecado", se "escandalizan", o se muestran "EXTREMADAMENTE incomodo, nervioso, irrespetado con incluso tocar el tema", cierran la posibilidad de conversación. Esta percepción se transmite a los hijos.</p>
+                            <div class="highlight-quotes">
+                                <p>"que para ellos parece un pecado hablar de esos temas, se escandalizan..."</p>
+                                <p>"Cuando un padre se molesta, se pone EXTREMADAMENTE incomodo, nervioso, irrespetado con incluso tocar el tema"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="main-footer-landing">
+        <div class="container">
+            <p>© 2025 Proyecto Educativo — Educación Sexual para Familias. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../static/plugins/jQuery/jquery.min.js"></script>
+    <script defer="" src="../static/plugins/bootstrap/bootstrap.min.js"></script>
+    <script src="../static/plugins/slick/slick.min.js"></script>
+    <script src="../static/plugins/slick/slick-animation.min.js"></script>
+    <script src="../static/plugins/colorbox/colorbox.js"></script>
+    <script defer="" src="../static/plugins/shuffle/shuffle.min.js"></script>
+    <script defer="" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"></script>
+    <script defer="" src="../static/plugins/google-map/map.js"></script>
+    <script src="../static/js/script.js"></script>
+
+    <script>
+        var token = localStorage.getItem('accesstoken');
+
+        // **Funciones de navegación para la página de Padres**
+        function irInicioPadres() {
+            window.location.href = "/indexPadres?accesstoken=" + token; // Nuevo enlace para padres
+        }
+
+        function irRecursosPadres() {
+            window.location.href = "/recursosPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+         function irHerramientas() {
+            window.location.href = "/herramientasPadres?accesstoken=" + token; // Nuevo enlace para recursos de padres
+        }
+
+        // Se eliminó la función irEmpleos() ya que no es relevante para la página de padres.
+
+        function irLeyesPadres() {
+            window.location.href = "/leyesPadres?accesstoken=" + token; // Nuevo enlace para leyes de padres
+        }
+
+        function irMVVPadres() {
+            window.location.href = "/MVVPadres?accesstoken=" + token; // Nuevo enlace para MVV de padres
+        }
+
+         function iropinionP() {
+            window.location.href = "/opinionP?accesstoken=" + token; 
+        }
+
+
+        function alerta() {
+             Swal.fire({
+                 title: 'Búsqueda no disponible',
+                 text: 'La función de búsqueda estará disponible próximamente.',
+                 icon: 'info',
+                 confirmButtonColor: '#e2648a',
+                 confirmButtonText: 'Entendido'
+             });
+        }
+
+        function cerrarSesion() {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Deseas cerrar la sesión?",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#e2648a',
+                cancelButtonColor: '#8c2641',
+                confirmButtonText: 'Sí, cerrar sesión',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    localStorage.removeItem('accesstoken');
+                    localStorage.removeItem('id');
+                    window.location.href = '/login';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

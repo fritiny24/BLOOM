@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Registro Empresa</title>
+ 
+        <link rel="icon" type="image/x-icon" href="./static/images/favicon.ico" />
+      
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="../static/font/fontello-d48b275f/css/ubicacion.css"> 
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">  
+        <link href="./static/css/registroVacantes.css" rel="stylesheet" />
+        <link rel="stylesheet" href="./static/css/style.css">
+        <link rel="icon" href="./static/images/favicon.ico">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="./static/plugins/bootstrap/bootstrap.min.css">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="./static/plugins/fontawesome/css/all.min.css">
+  <!-- Animation -->
+  <link rel="stylesheet" href="./static/plugins/animate-css/animate.css">
+  <!-- slick Carousel -->
+  <link rel="stylesheet" href="./static/plugins/slick/slick.css">
+  <link rel="stylesheet" href="./static/plugins/slick/slick-theme.css">
+  <!-- Colorbox -->
+  <link rel="stylesheet" href="./static/plugins/colorbox/colorbox.css">
+  <!-- Template styles-->
+  <link rel="stylesheet" href="./static/css/style.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="./static/css/recurso.css">
+
+    
+      
+        
+<style>
+
+</style>
+    </head>
+    
+    <body id="page-top"> 
+
+
+
+        <section id="" class="">
+            <div class="container">
+              <div class="row text-center">
+                <div class="col-lg-12">
+                  <h2 class="section-title title-empresa">Desde cursos hasta archivos pedagógicos</h2>
+                  <h3 class="into-sub-title title-empresa">Ingresa tu recurso</h3>
+                </div>
+              </div>
+              <!--/ Title row end -->
+            </div>
+            
+            <div class="contenedorPrincipal">
+                <form id="registro">
+                <div class="cuadroInformacion">
+                    <div class="cuadroInputs">
+                    <p class="shuffle-btn-group">Nombre del recurso:</p>
+                    <input class="form-control custom-input" required type="text" name="nombre_recurso" id="nombre_recurso" >
+                    <br>
+                    <p class="shuffle-btn-group">Duración (Opcional):</p>
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label for="days">Semanas:</label>
+                            <input class="form-control custom-input" type="number" id="semana" name="semana" min="0" placeholder="0">
+                        </div>
+                
+                        <div class="form-group">
+                            <label for="hours">Días:</label>
+                            <input class="form-control custom-input" type="number" id="dia" name="dia" min="0" max="365" placeholder="0">
+                        </div>
+                
+                        <div class="form-group">
+                            <label for="seconds">Horas:</label>
+                            <input class="form-control custom-input" type="number" id="hora" name="hora" min="0" max="24" placeholder="0">
+                        </div>
+                    </div>
+                    <p class="shuffle-btn-group">Area:</p>
+                    <select class="form-select custom-input custom-select" name="area_recurso" id="area_recurso">
+                        <option value="ciencia">Ciencia</option>
+                        <option value="tecnologia">Tecnología</option>
+                        <option value="economia">Economía</option>
+                        <option value="administracion">Administración</option>
+                        <option value="servicios">Servicios</option>
+                        <option value="artes">Artes</option>
+                    </select>
+                    <br>
+                    <p class="shuffle-btn-group">Certificación:</p>
+                    <select class="form-select custom-input custom-select" name="certificacion" id="certificacion">
+                        <option value="true">Si</option>
+                        <option value="false">No</option>
+                    </select>                    
+                    <br>
+                    <p class="shuffle-btn-group">Link:</p>
+                    <input type="url"class="form-control custom-input" id="link_recurso" name="link_recurso" placeholder="https://example.com" required>
+                    <br>
+                    <div class="mb-3">
+                        <label for="exampleFormControlTextarea1" class="shuffle-btn-group form-label">Descripción del recurso:</label>
+                        <textarea class="form-control custom-input" id="detalle_recurso" name="detalle_recurso" rows="3"></textarea>
+                      </div>
+                      <div class="col-12">
+                        <div class="general-btn  text-center">
+                          <a class="btn btn-primary btn-registro" onClick="publicar()">Publicar recurso</a>
+                        </div>
+                      </div>
+                </div>
+                </div>
+            </form>
+            </div>
+        </div>
+            <!--/ Container end -->
+          </section><!-- Project area end -->
+          
+          
+           
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="../static/js/script.js"></script>
+        
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+
+        <script>
+            var token = localStorage.getItem("accesstoken");
+            var requestURL = "";
+            var id_empresa = localStorage.getItem("id")
+            var request = new XMLHttpRequest();
+    
+            request.onload = function () {
+                if(request.status == 400){ 
+                    Swal.fire({
+                    title: "¡Error!",
+                    text: "No se puedo hacer la solicitud.",
+                    icon: "warning"
+                });
+                 return;
+                }
+                else
+                if(request.status == 201)
+                Swal.fire({
+                    title: "¡Guardado!",
+                    text: "Se publicó el recurso.",
+                    icon: "success"
+                    }).then((results)=>{
+                        window.location.href = "/indexEmpresa?accesstoken="+token;
+                    });
+            };
+
+            function publicar(){
+                var requestURL = "/publicarR";
+                var formData = document.forms['registro'];                
+                var strData = "nombre_recurso=" + formData.elements['nombre_recurso'].value + 
+                    "&detalle_recurso=" + formData.elements['detalle_recurso'].value +
+                    "&area_recurso=" + formData.elements['area_recurso'].value +
+                    "&certificacion=" + formData.elements['certificacion'].value +
+                    "&semana=" + formData.elements['semana'].value +
+                    "&dia=" + formData.elements['dia'].value +
+                    "&hora=" + formData.elements['hora'].value +
+                    "&link_recurso=" + formData.elements['link_recurso'].value +
+                    "&cedula_juridica_fk=" + id_empresa;
+                request.open("POST", requestURL);
+                request.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+                request.responseType = "json";
+                request.send(strData);
+                formData.reset();
+            }
+
+            
+        </script>
+    </body>
+</html>
